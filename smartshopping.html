@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우리 반 스마트 장보기 미션</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8e7;--card:#ffffff;--ink:#23304a;--sub:#66708a;--line:#e6dcc3;--main:#2f9e6b;--mainInk:#fff;--warn:#e5484d;--sun:#ffd34d;--soft:#e8f6ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17202e;--card:#222d40;--ink:#f3efe2;--sub:#a9b3c7;--line:#38455d;--main:#4cc38a;--mainInk:#10231a;--warn:#ff7a7f;--sun:#ffd34d;--soft:#1f3a33}}
+:root[data-theme="dark"]{--bg:#17202e;--card:#222d40;--ink:#f3efe2;--sub:#a9b3c7;--line:#38455d;--main:#4cc38a;--mainInk:#10231a;--warn:#ff7a7f;--sun:#ffd34d;--soft:#1f3a33}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Jua","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:17px;line-height:1.5}
+main{max-width:960px;margin:0 auto;padding:20px 16px 120px}
+h1{font-size:clamp(28px,6vw,44px);margin:8px 0 4px;line-height:1.2}
+h2{margin:0 0 8px;font-size:24px}
+p{margin:0}.sub{color:var(--sub)}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:12px 18px;background:var(--main);color:var(--mainInk)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.missions{display:grid;gap:14px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.mission{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:6px}
+.mission:hover{border-color:var(--main)}
+.mission .em{font-size:52px}.mission b{font-size:22px;font-weight:400}
+.mission .bud{background:var(--sun);color:#23304a;border-radius:999px;padding:2px 12px;align-self:flex-start}
+.mission .why{color:var(--sub);font-size:15px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 16px;margin-bottom:16px}
+.top .row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.top .row b{font-weight:400}
+.bar{height:14px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--main);width:0;transition:width .25s}
+.bar.over i{background:var(--warn)}
+.msg{margin-top:8px;font-size:15px;min-height:22px;color:var(--sub)}
+.msg.bad{color:var(--warn)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.item{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;text-align:center}
+.item.on{border-color:var(--main);background:var(--soft)}
+.item .e{font-size:44px;line-height:1.2}
+.item .p{color:var(--sub);font-size:15px}
+.qty{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}
+.qty button{width:40px;height:40px;padding:0;font-size:22px;border-radius:50%}
+.qty button.m{background:var(--line);color:var(--ink)}
+.qty span{min-width:28px;font-size:22px}
+.bottom{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:2px solid var(--line);z-index:6}
+.bottom div{max-width:960px;margin:0 auto;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.bottom button.go{flex:1;max-width:340px;font-size:19px}
+.receipt{background:var(--card);border:2px dashed var(--line);border-radius:12px;padding:20px;max-width:560px;margin:14px auto}
+.receipt h2{text-align:center}
+.receipt table{width:100%;border-collapse:collapse;margin:10px 0}
+.receipt td{padding:6px 2px;border-bottom:1px dotted var(--line)}
+.receipt td:last-child{text-align:right;white-space:nowrap}
+.receipt .sum td{border:0;padding:3px 2px}
+.receipt .big td{font-size:20px;border-top:2px solid var(--ink);padding-top:8px}
+textarea{width:100%;min-height:130px;font:inherit;border-radius:14px;border:2px solid var(--line);padding:12px;background:var(--bg);color:var(--ink);resize:vertical}
+.hint{font-size:15px;color:var(--sub);margin:6px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.reflect{background:var(--soft);border-radius:14px;padding:12px 14px;margin:12px 0;font-size:16px}
+.reflect ul{margin:4px 0 0;padding-left:20px}
+.cart{margin-top:24px}.crow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 12px;margin-bottom:8px}.crow .qty{margin:0}.crow small{color:var(--sub)}.crow .del{padding:6px 12px;font-size:15px}.item .add{margin-top:10px;width:100%}
+.print-only{display:none}
+@media print{
+ body{background:#fff;color:#000}
+ .noprint,.bottom,.top{display:none!important}
+ .receipt{border:1px solid #000;color:#000;background:#fff}
+ .print-only{display:block;white-space:pre-wrap;border:1px solid #000;padding:12px;border-radius:8px;margin-top:10px}
+ #reasonBox{display:none}
+}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var MISSIONS=[
+{id:"curry",em:"🍛",name:"카레 만들기",budget:15000,why:"우리 반 4인분 카레 재료를 사요",items:[["🥔","감자",3000],["🥕","당근",2000],["🧅","양파",2500],["🍗","닭고기",5000],["🍛","카레가루",3000],["🍚","쌀",4000],["🍫","초콜릿",2000],["🥤","탄산음료",2000],["🍎","사과",4000]]},
+{id:"camp",em:"⛺",name:"여름 캠핑 준비하기",budget:30000,why:"가족과 1박 2일 캠핑을 떠나요",items:[["🥩","고기",9000],["🌭","소시지",4000],["🍡","마시멜로",3000],["🔥","숯",5000],["💧","생수",1500],["🍉","수박",8000],["🍪","과자",2000],["🔦","손전등",6000],["🧴","모기기피제",4000],["🧻","물티슈",2000]]},
+{id:"party",em:"🎂",name:"친구 생일파티 준비하기",budget:50000,why:"친구 6명과 함께하는 파티예요",items:[["🎂","케이크",18000],["🎈","풍선",3000],["🎁","선물",15000],["🍕","피자 한 판",17000],["🥤","음료수",2500],["🍬","사탕",2000],["🎉","고깔모자",1500],["🕯️","초",1000],["🍟","감자칩",2000],["🧻","냅킨",1000]]}];
+var S={screen:"start",m:null,q:{},reason:""};
+var $=function(s){return document.querySelector(s)};
+var won=function(n){return n.toLocaleString("ko-KR")+"원"};
+function total(){var t=0,c=0;S.m.items.forEach(function(it,i){var n=S.q[i]||0;t+=n*it[2];c+=n});return{t:t,c:c}}
+function pick(id){S.m=MISSIONS.filter(function(m){return m.id===id})[0];S.q={};S.reason="";S.screen="shop";render()}
+function pend(i,d){S.P[i]=Math.max(1,(S.P[i]||1)+d);updateShop()}
+function add(i){S.q[i]=(S.q[i]||0)+(S.P[i]||1);S.P[i]=1;updateShop()}
+function start(){
+ $("#app").innerHTML='<h1>🛒 우리 반 스마트 장보기 미션</h1><p class="sub">정해진 예산 안에서 꼭 필요한 물건을 골라 보세요. 마지막에는 고른 이유를 직접 적어요.</p><div class="missions">'+
+ MISSIONS.map(function(m){return '<button class="mission" data-id="'+m.id+'"><span class="em">'+m.em+'</span><b>'+m.name+'</b><span class="bud">예산 '+won(m.budget)+'</span><span class="why">'+m.why+'</span></button>'}).join("")+'</div>';
+ document.querySelectorAll(".mission").forEach(function(b){b.onclick=function(){pick(b.dataset.id)}});
+}
+function shop(){
+ var m=S.m;
+ $("#app").innerHTML='<div class="top"><div class="row"><b>'+m.em+' '+m.name+'</b><b>예산 '+won(m.budget)+'</b></div><div class="row"><span>쓴 돈 <b id="spent"></b></span><span>남은 돈 <b id="left"></b></span><span>담은 물건 <b id="cnt"></b></span></div><div class="bar" id="bar"><i></i></div><div class="msg" id="msg"></div></div>'+
+ '<div class="grid">'+m.items.map(function(it,i){return '<div class="item" id="it'+i+'"><div class="e">'+it[0]+'</div><div>'+it[1]+'</div><div class="p">'+won(it[2])+'</div><div class="p" id="in'+i+'" style="min-height:22px"></div><div class="qty"><button class="m" data-i="'+i+'" data-d="-1" aria-label="'+it[1]+' 수량 줄이기">−</button><span id="p'+i+'">1</span><button data-i="'+i+'" data-d="1" aria-label="'+it[1]+' 수량 늘리기">+</button></div><button class="add" data-i="'+i+'">🛒 담기</button></div>'}).join("")+'</div><section class="cart"><h2>🛒 내 장바구니</h2><div id="cartList"></div></section>'+
+ '<div class="bottom"><div><button class="ghost" id="back">처음으로</button><button class="ghost" id="clr">모두 비우기</button><button class="go" id="submit">제출하기</button></div></div>';
+ S.P={};document.querySelectorAll(".grid .qty button").forEach(function(b){b.onclick=function(){pend(+b.dataset.i,+b.dataset.d)}});document.querySelectorAll(".add").forEach(function(b){b.onclick=function(){add(+b.dataset.i)}});$("#cartList").onclick=function(e){var b=e.target.closest("button");if(!b)return;var i=+b.dataset.i,a=b.dataset.a;if(a==="x")S.q[i]=0;else S.q[i]=Math.max(0,(S.q[i]||0)+(a==="+"?1:-1));updateShop()};
+ $("#back").onclick=function(){S.screen="start";render()};
+ $("#clr").onclick=function(){S.q={};updateShop()};
+ $("#submit").onclick=function(){S.screen="result";render();window.scrollTo(0,0)};
+ updateShop();
+}
+function updateShop(){
+ var T=total(),m=S.m,left=m.budget-T.t,over=left<0;
+ S.m.items.forEach(function(it,i){var n=S.q[i]||0;$("#p"+i).textContent=S.P[i]||1;$("#it"+i).className="item"+(n?" on":"");$("#in"+i).textContent=n?"✅ 장바구니 "+n+"개":""});
+ var h="";S.m.items.forEach(function(it,i){var n=S.q[i]||0;if(n)h+='<div class="crow"><span>'+it[0]+' '+it[1]+' <small>'+won(it[2])+'</small></span><span class="qty"><button class="m" data-a="-" data-i="'+i+'" aria-label="'+it[1]+' 하나 빼기">−</button><span>'+n+'</span><button data-a="+" data-i="'+i+'" aria-label="'+it[1]+' 하나 더">+</button></span><b>'+won(n*it[2])+'</b><button class="ghost del" data-a="x" data-i="'+i+'">빼기</button></div>'});
+ $("#cartList").innerHTML=h||'<p class="sub">아직 비어 있어요. 물건 카드에서 수량을 정하고 담기를 눌러 보세요.</p>';
+ $("#spent").textContent=won(T.t);$("#left").textContent=won(left);$("#cnt").textContent=T.c+"개";
+ $("#bar").className="bar"+(over?" over":"");$("#bar i").style.width=Math.min(100,T.t/m.budget*100)+"%";
+ var msg=$("#msg");
+ if(over){msg.className="msg bad";msg.textContent="⚠️ 예산을 "+won(-left)+" 넘었어요! 수량을 줄여 보세요."}
+ else if(T.c===0){msg.className="msg";msg.textContent="물건을 장바구니에 담아 보세요."}
+ else{msg.className="msg";msg.textContent="좋아요! 예산 안에서 고르고 있어요."}
+ $("#submit").disabled=over||T.c===0;
+}
+function lines(){var r=[];S.m.items.forEach(function(it,i){var n=S.q[i]||0;if(n)r.push({e:it[0],n:it[1],q:n,p:it[2],s:n*it[2]})});return r}
+function result(){
+ var m=S.m,T=total(),L=lines(),left=m.budget-T.t;
+ $("#app").innerHTML='<h1 class="noprint">🧾 내 장보기 결과</h1>'+
+ '<div class="receipt"><h2>'+m.em+' '+m.name+'</h2><p class="sub" style="text-align:center">구매 영수증</p><table>'+
+ L.map(function(l){return '<tr><td>'+l.e+' '+l.n+' × '+l.q+'</td><td>'+won(l.s)+'</td></tr>'}).join("")+
+ '</table><table class="sum"><tr><td>예산</td><td>'+won(m.budget)+'</td></tr><tr><td>사용 금액 ('+T.c+'개)</td><td>'+won(T.t)+'</td></tr><tr class="big"><td>남은 잔액</td><td>'+won(left)+'</td></tr></table></div>'+
+ '<div class="receipt" style="border-style:solid" id="reasonBox"><h2>✍️ 이 물건들을 선택한 이유를 작성해 주세요</h2>'+
+ '<div class="reflect">이렇게 생각해 보세요<ul><li>꼭 필요해서 산 물건은 무엇인가요?</li><li>수량을 정한 까닭은 무엇인가요?</li><li>다시 장을 본다면 바꾸고 싶은 것이 있나요?</li></ul></div>'+
+ '<textarea id="why" placeholder="예) 카레에는 감자와 당근이 꼭 필요해서 2개씩 샀어요. 탄산음료는 없어도 되어서 사지 않았어요."></textarea>'+
+ '<p class="hint" id="hint"></p></div>'+
+ '<div class="print-only" id="pr"></div>'+
+ '<div class="actions noprint" style="max-width:560px;margin:14px auto"><button id="edit" class="ghost">장바구니 고치기</button><button id="again" class="ghost">다른 미션</button><button id="print">🖨️ 인쇄 · PDF 저장</button><button id="copy">📋 결과 복사</button></div><p class="hint noprint" id="note" style="text-align:center"></p>';
+ var ta=$("#why");ta.value=S.reason;
+ ta.oninput=function(){S.reason=ta.value;hint()};hint();
+ $("#edit").onclick=function(){S.screen="shop";render()};
+ $("#again").onclick=function(){S.screen="start";render()};
+ $("#print").onclick=function(){
+  if(!S.reason.trim()){$("#note").textContent="먼저 선택한 이유를 적어 주세요.";return}
+  $("#pr").textContent="[선택한 이유]\n"+S.reason;
+  try{window.print()}catch(e){$("#note").textContent="인쇄가 열리지 않으면 '결과 복사'를 눌러 문서에 붙여 넣으세요."}};
+ $("#copy").onclick=function(){
+  if(!S.reason.trim()){$("#note").textContent="먼저 선택한 이유를 적어 주세요.";return}
+  var txt=summary(),ok=false;
+  function fb(){var t=document.createElement("textarea");t.value=txt;document.body.appendChild(t);t.select();try{ok=document.execCommand("copy")}catch(e){}document.body.removeChild(t);$("#note").textContent=ok?"복사했어요! 문서에 붙여 넣으세요.":"복사가 안 돼요. 화면을 캡처해서 저장해 주세요."}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){$("#note").textContent="복사했어요! 문서에 붙여 넣으세요."},fb)}else fb();
+ };
+}
+function hint(){var n=S.reason.trim().length;$("#hint").textContent=n<20?"조금 더 자세히 써 볼까요? ("+n+"/20자 이상)":"잘 썼어요! 👍 ("+n+"자)";}
+function summary(){
+ var m=S.m,T=total(),s="🧾 "+m.name+" 장보기 영수증\n예산: "+won(m.budget)+"\n";
+ lines().forEach(function(l){s+="- "+l.e+" "+l.n+" × "+l.q+" = "+won(l.s)+"\n"});
+ return s+"사용 금액: "+won(T.t)+"\n남은 잔액: "+won(m.budget-T.t)+"\n\n[선택한 이유]\n"+S.reason}
+function render(){({start:start,shop:shop,result:result})[S.screen]()}
+render();
+</script>
+</body>
+</html>
