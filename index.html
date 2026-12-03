@@ -294,348 +294,267 @@
       <p>책, 드라마, 영화, 만들기 기록을 남기는 웹앱입니다.</p>
       <a class="link-btn" href="https://script.google.com/macros/s/AKfycbz2BxsKDX58HwxVAywFoMhWKPLkSHUx0ea_bVwsEUVRDW7MjuhBPKuTDAttN9q9c2hk/exec" target="_blank" rel="noopener">마이브러리 열기</a>
     </div>
-  </section>
-
-  <!-- 프로젝트 전용 CSS 스타일 -->
+ 
+<!-- ===== 프로젝트 섹션 (여기부터 파일 끝까지 통째로 교체) ===== -->
   <style>
-    #section-projects {
-      max-width: 1000px;
-      margin: 40px auto;
-      padding: 0 20px;
+    /* 주차별 큰 상자 */
+    .week-container {
+      background: var(--card);
+      border: 2px solid #8a63c7;
+      border-radius: 1.25rem;
+      box-shadow: 0 10px 30px -18px rgba(106, 63, 166, 0.45);
+      backdrop-filter: blur(6px);
+      padding: 1.25rem;
     }
-
-    #section-projects h2 {
-      font-size: 1.8rem;
-      margin-bottom: 24px;
-      color: #1a202c;
-    }
-
-    /* 주차별 큰 테두리 상자 */
-    #section-projects .week-container {
-      background-color: #f8fafc;
-      border: 2px solid #cbd5e1;
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 32px;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-    }
-
-    /* 주차 제목 */
-    #section-projects .week-title {
-      font-size: 1.3rem;
+    .week-title {
+      margin: 0 0 1rem;
+      padding-bottom: 0.7rem;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
       font-weight: 700;
-      color: #1e3a8a;
-      margin-top: 0;
-      margin-bottom: 20px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid #94a3b8;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      border-bottom: 1.5px solid #b79be3;
     }
-
-    /* 작은 카드들을 가로 배치하는 그리드 */
-    #section-projects .project-grid {
+    /* 작은 카드들을 가로로 배치 */
+    .project-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+      gap: 0.9rem;
     }
-
-    /* 작은 프로젝트 카드 네모 상자 */
-    #section-projects .project-card {
-      background-color: #ffffff;
-      border: 1px solid #94a3b8;
-      border-radius: 10px;
-      padding: 18px;
+    .project-card {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-      transition: transform 0.2s, box-shadow 0.2s;
+      gap: 0.5rem;
+      padding: 1rem 1.1rem;
+      background: var(--card-solid);
+      border: 1.5px solid #b79be3;
+      border-radius: 1rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-
-    #section-projects .project-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
-      border-color: #2563eb;
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px -16px rgba(106, 63, 166, 0.55);
     }
-
-    #section-projects .project-card h4 {
+    .project-card h4 {
+      margin: 0;
+      font-family: var(--font-display);
       font-size: 1.05rem;
-      margin: 0 0 10px 0;
-      color: #0f172a;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
     }
-
-    #section-projects .project-card p {
-      font-size: 0.9rem;
-      color: #475569;
-      line-height: 1.5;
-      margin: 0 0 16px 0;
+    .project-card p {
+      margin: 0 0 0.4rem;
       flex-grow: 1;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--muted);
     }
-
-    #section-projects .btn-link {
-      display: block;
-      text-align: center;
-      background-color: #2563eb;
-      color: #ffffff !important;
-      padding: 10px 14px;
-      border-radius: 6px;
+    .project-card .btn-link {
+      align-self: flex-start;
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-ink);
       text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 600;
-      transition: background-color 0.2s;
+      font-size: 0.9rem;
     }
-
-    #section-projects .btn-link:hover {
-      background-color: #1d4ed8;
+    .project-card .btn-link:hover { filter: brightness(1.12); }
+    .project-card .btn-link:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
     }
+    @media (prefers-reduced-motion: reduce) { .project-card { transition: none; } }
   </style>
 
-  <h2>프로젝트</h2>
+  <section class="section" id="section-projects" aria-labelledby="h-projects">
+    <h2 id="h-projects">프로젝트</h2>
 
-  <!-- [1] 9주차 프로젝트 -->
-  <div class="week-container">
-    <h3 class="week-title">9주차 프로젝트</h3>
-    <div class="project-grid">
-
-      <div class="project-card">
-        <h4>오늘의 할 일 관리</h4>
-        <p>하루의 할 일을 관리하는 프로젝트입니다.</p>
-        <a href="#" class="btn-link">결과물 보기</a>
+    <!-- [1] 9주차 -->
+    <div class="week-container">
+      <h3 class="week-title">9주차 프로젝트</h3>
+      <div class="project-grid">
+        <div class="project-card">
+          <h4>오늘의 할 일 관리</h4>
+          <p>하루의 할 일을 관리하는 프로젝트입니다.</p>
+          <a href="#" class="btn-link">결과물 보기</a>
+        </div>
+        <div class="project-card">
+          <h4>디지털 이름 도장 생성 앱</h4>
+          <p>행정 서류 및 공문서 작성을 자주 처리하는 교사를 위한 도장만들기</p>
+          <a href="korean_stamp_generator.html" target="_blank" class="btn-link">결과물 보기</a>
+        </div>
+        <div class="project-card">
+          <h4>디지털 이름 도장, 사인 생성 앱</h4>
+          <p>행정 서류 및 공문서 작성을 자주 처리하는 교사를 위한 사인만들기</p>
+          <a href="korean_stamp_signature_generator.html" target="_blank" class="btn-link">결과물 보기</a>
+        </div>
       </div>
-
-      <div class="project-card">
-        <h4>디지털 이름 도장 생성 앱</h4>
-        <p>행정 서류 및 공문서 작성을 자주 처리하는 교사를 위한 도장만들기</p>
-        <a href="korean_stamp_generator.html" target="_blank" class="btn-link">결과물 보기</a>
-      </div>
-
-      <div class="project-card">
-        <h4>디지털 이름 도장, 사인 생성 앱</h4>
-        <p>행정 서류 및 공문서 작성을 자주 처리하는 교사를 위한 사인만들기</p>
-        <a href="korean_stamp_signature_generator.html" target="_blank" class="btn-link">결과물 보기</a>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- [2] 10주차 프로젝트 -->
-  <div class="week-container">
-    <h3 class="week-title">10주차 프로젝트</h3>
-    <div class="project-grid">
-
-      <div class="project-card">
-        <h4>감정별 명언 추천 앱</h4>
-        <p>기분 전환에 맞는 격언을 추천해주는 웹 앱</p>
-        <a href="code_artifact.html" target="_blank" class="btn-link">결과물 보기</a>
-      </div>
-
-      <div class="project-card">
-        <h4>동물 얼굴 카드 뒤집기 앱</h4>
-        <p>저학년 수업 집중력 향상 학습도구</p>
-        <a href="code_artifact%20(1).html" target="_blank" class="btn-link">결과물 보기</a>
-      </div>
-
-      <div class="project-card">
-        <h4>객관식 퀴즈 앱 만들기</h4>
-        <p>4지 선다형 학습 퀴즈 앱</p>
-        <a href="reading-quiz%20(2).html" target="_blank" class="btn-link">결과물 보기</a>
-      </div>
-
-      <div class="project-card">
-        <h4>도형 학습 도구 만들기</h4>
-        <p>평면도형 회전/뒤집기 교구 앱</p>
-        <a href="shape-lab-v2.html" target="_blank" class="btn-link">결과물 보기</a>
-      </div>
-
-      <div class="project-card">
-        <h4>인터랙티브 연표 만들기</h4>
-        <p>사건 클릭 시 팝업 설명이 뜨는 연표</p>
-        <a href="joseon-timeline.html" target="_blank" class="btn-link">결과물 보기</a>
-      </div>
-
-      <div class="project-card">
-        <h4>디지털 리터러시 자기평가 레이더 차트</h4>
-        <p>역량 지표 데이터를 다각형 차트로 시각화</p>
-        <a href="digital_literacy_radar.html" target="_blank" class="btn-link">결과물 보기</a>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- [3] 11주차 프로젝트 -->
-  <div class="week-container">
-    <h3 class="week-title">11주차 프로젝트</h3>
-    <div class="project-grid">
-
-      <div class="project-card">
-        <h4>3D 주사위 시뮬레이터와 결과 집계 차트 만들기</h4>
-        <p>3D 회전 애니메이션 구현 및 확률 통계 표를 출력하는 앱</p>
-        <a href="dice-simulator.html" target="_blank" class="btn-link">결과물 보기</a>
-      </div>
-
-      <div class="project-card">
-        <h4>속담 이어서 말하기 게임</h4>
-        <p>속담의 앞구절을 보고 뒷구절을 맞혀 정답을 완성하는 퀴즈 게임</p>
-        <a href="proverb-game.html" target="_blank" class="btn-link">결과물 보기</a>
-      </div>
-
-      <div class="project-card">
-        <h4>인터랙티브 수학 연산 학습 웹 앱</h4>
-        <p>재미있게 연산을 학습할 수 있는 수학 대모험 게임</p>
-        <a href="math-quest.html" target="_blank" class="btn-link">결과물 보기</a>
-      </div>
-
-      <div class="project-card">
-        <h4>초등학교 저학년 시계 읽기 연습 앱</h4>
-        <p>시계 바늘과 시간을 맞혀보는 수학 보조 교구 웹 앱</p>
-        <a href="clock-practice.html" target="_blank" class="btn-link">결과물 보기</a>
-      </div>
-
-      <div class="project-card">
-        <h4>AI 캐치마인드 앱</h4>
-        <p>대화형 그림 퀴즈 웹 앱</p>
-        <a href="https://share.gemini.google/vzxQ4loXSn45" target="_blank" class="btn-link">결과물 보기</a>
-      </div>
-
-      <div class="project-card">
-        <h4>칼로리 계산 앱</h4>
-        <p>음식 사진 칼로리 자동 계산 앱</p>
-        <a href="https://claude.ai/artifact/4URrQct3QeAsv6A9shXCbV" target="_blank" class="btn-link">결과물 보기</a>
-      </div>
-
     </div>
 
-      <!-- [4] 12주차 프로젝트 -->
-  <div class="week-container">
-    <h3 class="week-title">12주차 프로젝트</h3>
-    <div class="project-grid">
-
-      <div class="project-card">
-        <h4>운동 체크 리스트</h4>
-        <p>운동 기록을 저장하고 확인하 앱</p>
-        <a href="https://k1mjimin.github.io/my-webpage/workout-pwa/" target="_blank" class="btn-link">결과물 보기</a>
+    <!-- [2] 10주차 -->
+    <div class="week-container">
+      <h3 class="week-title">10주차 프로젝트</h3>
+      <div class="project-grid">
+        <div class="project-card">
+          <h4>감정별 명언 추천 앱</h4>
+          <p>기분 전환에 맞는 격언을 추천해주는 웹 앱</p>
+          <a href="code_artifact.html" target="_blank" class="btn-link">결과물 보기</a>
+        </div>
+        <div class="project-card">
+          <h4>동물 얼굴 카드 뒤집기 앱</h4>
+          <p>저학년 수업 집중력 향상 학습도구</p>
+          <a href="code_artifact%20(1).html" target="_blank" class="btn-link">결과물 보기</a>
+        </div>
+        <div class="project-card">
+          <h4>객관식 퀴즈 앱 만들기</h4>
+          <p>4지 선다형 학습 퀴즈 앱</p>
+          <a href="reading-quiz%20(2).html" target="_blank" class="btn-link">결과물 보기</a>
+        </div>
+        <div class="project-card">
+          <h4>도형 학습 도구 만들기</h4>
+          <p>평면도형 회전/뒤집기 교구 앱</p>
+          <a href="shape-lab-v2.html" target="_blank" class="btn-link">결과물 보기</a>
+        </div>
+        <div class="project-card">
+          <h4>인터랙티브 연표 만들기</h4>
+          <p>사건 클릭 시 팝업 설명이 뜨는 연표</p>
+          <a href="joseon-timeline.html" target="_blank" class="btn-link">결과물 보기</a>
+        </div>
+        <div class="project-card">
+          <h4>디지털 리터러시 자기평가 레이더 차트</h4>
+          <p>역량 지표 데이터를 다각형 차트로 시각화</p>
+          <a href="digital_literacy_radar.html" target="_blank" class="btn-link">결과물 보기</a>
+        </div>
       </div>
-
-      <div class="project-card">
-        <h4>영수증 정리 도우미</h4>
-        <p>영수증 이미지를 자동 추출하고 엑셀 파일로 저장할 수 있는 앱</p>
-        <a href="https://script.google.com/macros/s/AKfycbycKL4L_sU5vW6tjtlc3q-bOW-48FPWngjKDY01zvduPC590smLgpKq5khaLStwJolO/exec" target="_blank" class="btn-link">결과물 보기</a>
-      </div>
-
-      <div class="project-card">
-        <h4>우리반 생일 달력</h4>
-        <p>학급 친구들의 생일을 보고 추가 할 수 있는 앱</p>
-        <a href="https://script.google.com/macros/s/AKfycbzLFEXz3uX8TZsr3cFXQDjrMrpD9S_T3M7_5GUY_GKs2XZgzueWwiYeDwQOWg5DqbuQ/exec" target="_blank" class="btn-link">결과물 보기</a>
-      </div>
-
-      <div class="project-card">
-        <h4>우리반 비밀 우체통</h4>
-        <p>학급 친구들이 선생님께 고민을 보낼 수 있 앱</p>
-        <a href="https://script.google.com/macros/s/AKfycbwonPF2fEafT8g8ziWt8n5IN74yX73QIpAmpggTAAXcaCMMYn3d8wJduFG-n2Hja2Gt/exec" target="_blank" class="btn-link">결과물 보기</a>
-      </div>
-
     </div>
-  </div>
 
-     <!-- [5] 13주차 프로젝트 -->
-  <div class="week-container">
-    <h3 class="week-title">13주차 프로젝트</h3>
-    <div class="project-grid">
-
-      <div class="project-card">
-        <h4>가상전시관</h4>
-        <p>미술그림을 전시하는 앱</p>
-        <a href="https://script.google.com/macros/s/AKfycbwxxpUvLTsOfsvF2B0uxpZF-SNYBTHrS3EenFkwLNc0oI9N2sI_DvXO_EN4NI20sXFW/exec" target="_blank" class="btn-link">결과물 보기</a>
+    <!-- [3] 11주차 -->
+    <div class="week-container">
+      <h3 class="week-title">11주차 프로젝트</h3>
+      <div class="project-grid">
+        <div class="project-card">
+          <h4>3D 주사위 시뮬레이터와 결과 집계 차트 만들기</h4>
+          <p>3D 회전 애니메이션 구현 및 확률 통계 표를 출력하는 앱</p>
+          <a href="dice-simulator.html" target="_blank" class="btn-link">결과물 보기</a>
+        </div>
+        <div class="project-card">
+          <h4>속담 이어서 말하기 게임</h4>
+          <p>속담의 앞구절을 보고 뒷구절을 맞혀 정답을 완성하는 퀴즈 게임</p>
+          <a href="proverb-game.html" target="_blank" class="btn-link">결과물 보기</a>
+        </div>
+        <div class="project-card">
+          <h4>인터랙티브 수학 연산 학습 웹 앱</h4>
+          <p>재미있게 연산을 학습할 수 있는 수학 대모험 게임</p>
+          <a href="math-quest.html" target="_blank" class="btn-link">결과물 보기</a>
+        </div>
+        <div class="project-card">
+          <h4>초등학교 저학년 시계 읽기 연습 앱</h4>
+          <p>시계 바늘과 시간을 맞혀보는 수학 보조 교구 웹 앱</p>
+          <a href="clock-practice.html" target="_blank" class="btn-link">결과물 보기</a>
+        </div>
+        <div class="project-card">
+          <h4>AI 캐치마인드 앱</h4>
+          <p>대화형 그림 퀴즈 웹 앱</p>
+          <a href="https://share.gemini.google/vzxQ4loXSn45" target="_blank" class="btn-link">결과물 보기</a>
+        </div>
+        <div class="project-card">
+          <h4>칼로리 계산 앱</h4>
+          <p>음식 사진 칼로리 자동 계산 앱</p>
+          <a href="https://claude.ai/artifact/4URrQct3QeAsv6A9shXCbV" target="_blank" class="btn-link">결과물 보기</a>
+        </div>
       </div>
-
-      <div class="project-card">
-        <h4>우리반 스마트 장보기 앱</h4>
-        <p>학급 친구들이 가상으로 장보는 앱</p>
-        <a href="https://script.google.com/macros/s/AKfycbycKL4L_sU5vW6tjtlc3q-bOW-48FPWngjKDY01zvduPC590smLgpKq5khaLStwJolO/exec" target="_blank" class="btn-link">결과물 보기</a>
-      </div>
-
-      <div class="project-card">
-        <h4>반티 사이즈 정리 앱</h4>
-        <p>학급 친구들의 반티 사이즈를 보고 추가 할 수 있는 앱</p>
-        <a href="https://script.google.com/macros/s/AKfycbyekVzq46HmSv7-r_cZCJymfz-4yxT4QJ2YS2XIoQ4kml7d-Wpuv0rd2QJfyOJ2VsRpTw/exec" target="_blank" class="btn-link">결과물 보기</a>
-      </div>
-
-      <div class="project-card">
-        <h4>학생 활동 성향 검사 앱</h4>
-        <p>학급 친구들의 활동 성향 검사하는 앱</p>
-        <a href="https://script.google.com/macros/s/AKfycbwrATk82QwCdwBIp1BLJIKRRXnGTNNsJvwwybb4Sl27lesSO4VJgGoVf3qLBSVmGtU/exec" target="_blank" class="btn-link">결과물 보기</a>
-      </div>
-
-      <div class="project-card">
-        <h4>학급 달력 앱</h4>
-        <p>학급 일정을 확인할 수 있는 앱</p>
-        <a href="https://script.google.com/macros/s/AKfycbyORGnDVQEqWTnFfvqkEH-75wFzq1jvmVy2pC2P_GouzdPCFTA3xk2-QVdCg3S3sYaG/e" target="_blank" class="btn-link">결과물 보기</a>
-      </div>
-
-      <div class="project-card">
-        <h4>디지털 학급 보상 상점 앱</h4>
-        <p>학급 친구들이 보상을 받아 물건을 사는 앱</p>
-        <a href="https://script.google.com/macros/s/AKfycbwTvvlYpo7hPLnJSUpcobDpgpQeVimPqhtc9LMKg3MmVn_52esKnj1hiDmETspTJQ2B5w/exec" target="_blank" class="btn-link">결과물 보기</a>
-      </div>
-      
     </div>
-  </div>
 
-     <!-- [5] 14주차 프로젝트 -->
-  <div class="week-container">
-    <h3 class="week-title">14주차 프로젝트</h3>
-    <div class="project-grid">
-
-      <div class="project-card">
-        <h4>수준별 읽기 전환기</h4>
-        <p>학년에 맞게 글 수준을 전환 해주는 앱</p>
-        <a href="file:///C:/Users/LISE-28/Downloads/%EC%88%98%EC%A4%80%EB%B3%84%20%EC%9D%BD%EA%B8%B0%20%EB%B3%80%ED%99%98%EA%B8%B0.html" target="_blank" class="btn-link">결과물 보기</a>
+    <!-- [4] 12주차 -->
+    <div class="week-container">
+      <h3 class="week-title">12주차 프로젝트</h3>
+      <div class="project-grid">
+        <div class="project-card">
+          <h4>운동 체크 리스트</h4>
+          <p>운동 기록을 저장하고 확인하 앱</p>
+          <a href="https://k1mjimin.github.io/my-webpage/workout-pwa/" target="_blank" class="btn-link">결과물 보기</a>
+        </div>
+        <div class="project-card">
+          <h4>영수증 정리 도우미</h4>
+          <p>영수증 이미지를 자동 추출하고 엑셀 파일로 저장할 수 있는 앱</p>
+          <a href="https://script.google.com/macros/s/AKfycbycKL4L_sU5vW6tjtlc3q-bOW-48FPWngjKDY01zvduPC590smLgpKq5khaLStwJolO/exec" target="_blank" class="btn-link">결과물 보기</a>
+        </div>
+        <div class="project-card">
+          <h4>우리반 생일 달력</h4>
+          <p>학급 친구들의 생일을 보고 추가 할 수 있는 앱</p>
+          <a href="https://script.google.com/macros/s/AKfycbzLFEXz3uX8TZsr3cFXQDjrMrpD9S_T3M7_5GUY_GKs2XZgzueWwiYeDwQOWg5DqbuQ/exec" target="_blank" class="btn-link">결과물 보기</a>
+        </div>
+        <div class="project-card">
+          <h4>우리반 비밀 우체통</h4>
+          <p>학급 친구들이 선생님께 고민을 보낼 수 있 앱</p>
+          <a href="https://script.google.com/macros/s/AKfycbwonPF2fEafT8g8ziWt8n5IN74yX73QIpAmpggTAAXcaCMMYn3d8wJduFG-n2Hja2Gt/exec" target="_blank" class="btn-link">결과물 보기</a>
+        </div>
       </div>
-
-      <div class="project-card">
-        <h4>글빛 앱</h4>
-        <p>수업용 읽기 자료 수준별 전환 </p>
-        <a href="file:///C:/Users/LISE-28/Desktop/%EA%B8%80%EB%B9%9B-%C2%B7-%EC%88%98%EC%97%85%EC%9A%A9-%EC%9D%BD%EA%B8%B0-%EC%9E%90%EB%A3%8C-%EC%88%98%EC%A4%80%EB%B3%84-%EB%B3%80%ED%99%98%EA%B8%B0/index.html" target="_blank" class="btn-link">결과물 보기</a>
-      </div>
-
-      <div class="project-card">
-        <h4>반티 사이즈 정리 앱</h4>
-        <p>학급 친구들의 반티 사이즈를 보고 추가 할 수 있는 앱</p>
-        <a href="https://script.google.com/macros/s/AKfycbyekVzq46HmSv7-r_cZCJymfz-4yxT4QJ2YS2XIoQ4kml7d-Wpuv0rd2QJfyOJ2VsRpTw/exec" target="_blank" class="btn-link">결과물 보기</a>
-      </div>
-
-      <div class="project-card">
-        <h4>학생 활동 성향 검사 앱</h4>
-        <p>학급 친구들의 활동 성향 검사하는 앱</p>
-        <a href="https://script.google.com/macros/s/AKfycbwrATk82QwCdwBIp1BLJIKRRXnGTNNsJvwwybb4Sl27lesSO4VJgGoVf3qLBSVmGtU/exec" target="_blank" class="btn-link">결과물 보기</a>
-      </div>
-
-      <div class="project-card">
-        <h4>학급 달력 앱</h4>
-        <p>학급 일정을 확인할 수 있는 앱</p>
-        <a href="https://script.google.com/macros/s/AKfycbyORGnDVQEqWTnFfvqkEH-75wFzq1jvmVy2pC2P_GouzdPCFTA3xk2-QVdCg3S3sYaG/e" target="_blank" class="btn-link">결과물 보기</a>
-      </div>
-
-      <div class="project-card">
-        <h4>디지털 학급 보상 상점 앱</h4>
-        <p>학급 친구들이 보상을 받아 물건을 사는 앱</p>
-        <a href="https://script.google.com/macros/s/AKfycbwTvvlYpo7hPLnJSUpcobDpgpQeVimPqhtc9LMKg3MmVn_52esKnj1hiDmETspTJQ2B5w/exec" target="_blank" class="btn-link">결과물 보기</a>
-      </div>
-      
     </div>
-  </div>
-    
-</section>
 
-</section>
-  <!-- [site-footer] 제작 정보 -->
+    <!-- [5] 13주차 -->
+    <div class="week-container">
+      <h3 class="week-title">13주차 프로젝트</h3>
+      <div class="project-grid">
+        <div class="project-card">
+          <h4>가상전시관</h4>
+          <p>미술그림을 전시하는 앱</p>
+          <a href="https://script.google.com/macros/s/AKfycbwxxpUvLTsOfsvF2B0uxpZF-SNYBTHrS3EenFkwLNc0oI9N2sI_DvXO_EN4NI20sXFW/exec" target="_blank" class="btn-link">결과물 보기</a>
+        </div>
+        <div class="project-card">
+          <h4>우리반 스마트 장보기 앱</h4>
+          <p>학급 친구들이 가상으로 장보는 앱</p>
+          <a href="https://script.google.com/macros/s/AKfycbycKL4L_sU5vW6tjtlc3q-bOW-48FPWngjKDY01zvduPC590smLgpKq5khaLStwJolO/exec" target="_blank" class="btn-link">결과물 보기</a>
+        </div>
+        <div class="project-card">
+          <h4>반티 사이즈 정리 앱</h4>
+          <p>학급 친구들의 반티 사이즈를 보고 추가 할 수 있는 앱</p>
+          <a href="https://script.google.com/macros/s/AKfycbyekVzq46HmSv7-r_cZCJymfz-4yxT4QJ2YS2XIoQ4kml7d-Wpuv0rd2QJfyOJ2VsRpTw/exec" target="_blank" class="btn-link">결과물 보기</a>
+        </div>
+        <div class="project-card">
+          <h4>학생 활동 성향 검사 앱</h4>
+          <p>학급 친구들의 활동 성향 검사하는 앱</p>
+          <a href="https://script.google.com/macros/s/AKfycbwrATk82QwCdwBIp1BLJIKRRXnGTNNsJvwwybb4Sl27lesSO4VJgGoVf3qLBSVmGtU/exec" target="_blank" class="btn-link">결과물 보기</a>
+        </div>
+        <div class="project-card">
+          <h4>학급 달력 앱</h4>
+          <p>학급 일정을 확인할 수 있는 앱</p>
+          <a href="https://script.google.com/macros/s/AKfycbyORGnDVQEqWTnFfvqkEH-75wFzq1jvmVy2pC2P_GouzdPCFTA3xk2-QVdCg3S3sYaG/e" target="_blank" class="btn-link">결과물 보기</a>
+        </div>
+        <div class="project-card">
+          <h4>디지털 학급 보상 상점 앱</h4>
+          <p>학급 친구들이 보상을 받아 물건을 사는 앱</p>
+          <a href="https://script.google.com/macros/s/AKfycbwTvvlYpo7hPLnJSUpcobDpgpQeVimPqhtc9LMKg3MmVn_52esKnj1hiDmETspTJQ2B5w/exec" target="_blank" class="btn-link">결과물 보기</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- [6] 14주차 -->
+    <div class="week-container">
+      <h3 class="week-title">14주차 프로젝트</h3>
+      <div class="project-grid">
+        <div class="project-card">
+          <h4>수준별 읽기 전환기</h4>
+          <p>학년에 맞게 글 수준을 전환 해주는 앱</p>
+          <a href="file:///C:/Users/LISE-28/Downloads/%EC%88%98%EC%A4%80%EB%B3%84%20%EC%9D%BD%EA%B8%B0%20%EB%B3%80%ED%99%98%EA%B8%B0.html" target="_blank" class="btn-link">결과물 보기</a>
+        </div>
+        <div class="project-card">
+          <h4>글빛 앱</h4>
+          <p>수업용 읽기 자료 수준별 전환 </p>
+          <a href="file:///C:/Users/LISE-28/Desktop/%EA%B8%80%EB%B9%9B-%C2%B7-%EC%88%98%EC%97%85%EC%9A%A9-%EC%9D%BD%EA%B8%B0-%EC%9E%90%EB%A3%8C-%EC%88%98%EC%A4%80%EB%B3%84-%EB%B3%80%ED%99%98%EA%B8%B0/index.html" target="_blank" class="btn-link">결과물 보기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 제작 정보 -->
   <footer id="site-footer">
     <p>제작: 김지민</p>
     <p>문의: <a href="mailto:alina0211@naver.com">alina0211@naver.com</a></p>
   </footer>
-
-</body>
-</html>
-
+</div><!-- /.page -->
 
 <script>
   (function () {
