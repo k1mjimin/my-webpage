@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>독도의 날 퀴즈</title>
+<meta name="claude:search" content="초등학생이 태블릿으로 푸는 독도의 날 4지선다 퀴즈입니다. 20개 문제 중 10문제가 무작위로 나오고, 오답이면 다시 생각해보라는 메시지와 효과음이 나오며, 마지막에 점수를 보고 다시 도전할 수 있습니다. 파스텔 핑크와 보라색 화면입니다. 독도 퀴즈, 객관식 퀴즈 앱이라고도 부릅니다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap">
+<style>
+  /* Layout: 가운데 하나의 큰 카드 안에서 시작 → 문제 → 결과 화면이 바뀌는 태블릿용 단일 화면 앱 */
+  :root {
+    --bg: #fbe4f0;
+    --bg2: #e9dcfb;
+    --card: #fff9fd;
+    --ink: #35224f;
+    --muted: #65537f;
+    --accent: #7b54d1;
+    --accent-ink: #ffffff;
+    --line: #e1d0f2;
+    --pink: #f29bc4;
+    --lilac: #b79af0;
+    --ok-bg: #c9f0da;
+    --ok-ink: #12502e;
+    --no-bg: #ffd6e2;
+    --no-ink: #7e1d43;
+    --font-display: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --font-body: "Gowun Dodum", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background-color: var(--bg);
+    background-image: linear-gradient(160deg, var(--bg) 0%, var(--bg2) 100%);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.6;
+    padding-block: 20px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    word-break: keep-all;
+  }
+  .app { max-width: 780px; margin: 0 auto; display: grid; gap: 16px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand h1 { font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; margin: 0; line-height: 1.2; }
+  .sound {
+    font: inherit; font-size: 1rem; color: var(--ink); background: var(--card);
+    border: 2px solid var(--line); border-radius: 999px; padding: 8px 16px; min-height: 44px; cursor: pointer;
+  }
+  .sound[aria-pressed="false"] { color: var(--muted); }
+  .card {
+    background: var(--card); border-radius: 28px; padding: 28px;
+    box-shadow: 0 10px 30px rgba(123, 84, 209, 0.15);
+    display: grid; gap: 20px; min-width: 0;
+  }
+  h2 { font-family: var(--font-display); font-weight: 400; font-size: 2rem; line-height: 1.3; margin: 0; text-wrap: balance; }
+  p { margin: 0; }
+  .muted { color: var(--muted); }
+  .rules { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+  .btn {
+    font-family: var(--font-display); font-size: 1.35rem; color: var(--accent-ink); background: var(--accent);
+    border: 0; border-radius: 18px; padding: 14px 28px; min-height: 56px; cursor: pointer; justify-self: start;
+  }
+  .btn.ghost { color: var(--accent); background: transparent; border: 2px solid var(--accent); }
+  .btn:hover { filter: brightness(1.06); }
+  button:focus-visible { outline: 4px solid var(--pink); outline-offset: 3px; }
+
+  .top { display: grid; gap: 10px; }
+  .top-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-family: var(--font-display); font-size: 1.2rem; }
+  .bar { height: 12px; background: var(--line); border-radius: 999px; overflow: hidden; }
+  .bar > span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--pink), var(--lilac)); border-radius: 999px; transition: width .3s ease; }
+  .question { font-family: var(--font-display); font-weight: 400; font-size: 1.9rem; line-height: 1.4; margin: 0; text-wrap: balance; }
+  .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .choice {
+    font: inherit; font-size: 1.3rem; text-align: left; color: var(--ink); background: #fff;
+    border: 3px solid var(--line); border-radius: 22px; padding: 14px 16px; min-height: 80px; cursor: pointer;
+    display: flex; align-items: center; gap: 12px; min-width: 0;
+  }
+  .choice:hover:not(:disabled) { border-color: var(--lilac); background: #f8f2ff; }
+  .choice .no { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--bg2); display: grid; place-items: center; font-family: var(--font-display); font-size: 1.1rem; }
+  .choice .txt { min-width: 0; overflow-wrap: anywhere; }
+  .choice:disabled { cursor: default; }
+  .choice.ok { background: var(--ok-bg); border-color: #5cbf88; color: var(--ok-ink); }
+  .choice.no-pick { background: var(--no-bg); border-color: #e87aa0; color: var(--no-ink); animation: shake .35s; }
+  .choice.dim { opacity: .55; }
+  @keyframes shake { 20% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 80% { transform: translateX(-3px); } }
+  .feedback { border-radius: 20px; padding: 16px 20px; min-height: 92px; background: var(--bg2); display: grid; gap: 10px; align-content: start; }
+  .feedback .msg { font-family: var(--font-display); font-size: 1.4rem; line-height: 1.3; }
+  .feedback.ok { background: var(--ok-bg); color: var(--ok-ink); }
+  .feedback.no { background: var(--no-bg); color: var(--no-ink); }
+  .feedback.idle { color: var(--muted); }
+
+  .score { font-family: var(--font-display); font-size: 4.5rem; line-height: 1.1; color: var(--accent); }
+  .score small { font-size: 2rem; color: var(--muted); }
+  .missed { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .missed li { background: var(--bg2); border-radius: 16px; padding: 12px 16px; }
+  .missed strong { color: var(--accent); }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+
+  @media (max-width: 560px) {
+    .choices { grid-template-columns: minmax(0, 1fr); }
+    .card { padding: 20px; }
+    h2, .question { font-size: 1.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .choice.no-pick { animation: none; }
+    .bar > span { transition: none; }
+  }
+</style>
+
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 64 40" width="48" height="30" aria-hidden="true">
+        <path d="M2 34 Q14 8 26 34Z" fill="#b79af0"/>
+        <path d="M24 34 Q40 2 58 34Z" fill="#f29bc4"/>
+        <path d="M0 36 Q8 32 16 36 T32 36 T48 36 T64 36" stroke="#7b54d1" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+      <h1>독도의 날 퀴즈</h1>
+    </div>
+    <button class="sound" id="soundBtn" type="button" aria-pressed="true">소리 켜짐</button>
+  </header>
+
+  <section class="card" id="start">
+    <h2>10월 25일은 독도의 날이에요</h2>
+    <p>문제를 풀면서 우리 땅 독도에 대해 알아봐요. 문제는 모두 10개이고, 보기는 4개예요.</p>
+    <ul class="rules">
+      <li>틀리면 "다시 생각해보세요"가 나와요. 다른 보기를 골라 보세요.</li>
+      <li>한 번에 맞히면 1점이에요.</li>
+      <li>다시 도전하면 새로운 문제가 나와요.</li>
+    </ul>
+    <button class="btn" id="startBtn" type="button">시작하기</button>
+  </section>
+
+  <section class="card" id="quiz" hidden>
+    <div class="top">
+      <div class="top-row"><span id="qNum">1 / 10</span><span id="scoreNow">점수 0</span></div>
+      <div class="bar" role="progressbar" aria-label="진행 상황" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="barWrap"><span id="barFill"></span></div>
+    </div>
+    <h2 class="question" id="qText"></h2>
+    <div class="choices" id="choices"></div>
+    <div class="feedback idle" id="feedback" aria-live="polite">
+      <div class="msg" id="fbMsg">보기를 눌러 답을 골라 보세요.</div>
+      <p id="fbExp" hidden></p>
+    </div>
+    <button class="btn" id="nextBtn" type="button" hidden>다음 문제</button>
+  </section>
+
+  <section class="card" id="result" hidden>
+    <h2>결과를 확인해요</h2>
+    <div class="score"><span id="finalScore">0</span><small> / 10</small></div>
+    <p id="finalMsg"></p>
+    <div id="missedWrap" hidden>
+      <p class="muted" style="margin-bottom:10px">한 번에 맞히지 못한 문제예요.</p>
+      <ul class="missed" id="missedList"></ul>
+    </div>
+    <div class="row">
+      <button class="btn" id="retryBtn" type="button">다시 도전하기</button>
+      <button class="btn ghost" id="homeBtn" type="button">처음으로</button>
+    </div>
+  </section>
+</div>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+/* ===== 문제 은행: 여기만 바꾸면 다른 주제(과학, 역사, 독서 퀴즈)로 바뀝니다 =====
+   q: 문제, a: 정답, w: 오답 3개, e: 정답 뒤에 보여줄 해설 */
+const BANK = [
+  { q: "독도의 날은 언제일까요?", a: "10월 25일", w: ["3월 1일", "8월 15일", "10월 9일"],
+    e: "1900년 10월 25일, 대한제국이 독도를 울도군에서 맡아 다스린다고 정했어요. 이날을 기념해 독도의 날로 정했어요." },
+  { q: "독도는 어느 바다에 있을까요?", a: "동해", w: ["서해", "남해", "지중해"],
+    e: "독도는 우리나라 동쪽 바다인 동해에 있어요." },
+  { q: "독도가 속해 있는 곳은 어디일까요?", a: "경상북도 울릉군", w: ["제주특별자치도", "부산광역시", "인천광역시"],
+    e: "독도는 경상북도 울릉군에 속해 있어요. 독도의 주소도 울릉군에 있어요." },
+  { q: "독도를 이루는 두 개의 큰 섬은 무엇일까요?", a: "동도와 서도", w: ["남도와 북도", "상도와 하도", "앞섬과 뒷섬"],
+    e: "독도는 동도와 서도, 그리고 주변의 작은 바위섬들로 이루어져 있어요." },
+  { q: "독도는 우리나라의 어느 쪽 끝에 있을까요?", a: "동쪽 끝", w: ["서쪽 끝", "남쪽 끝", "북쪽 끝"],
+    e: "독도는 우리나라에서 가장 동쪽에 있는 땅이라서 해님을 일찍 만나요." },
+  { q: "독도와 가장 가까운 큰 섬은 어디일까요?", a: "울릉도", w: ["제주도", "강화도", "거제도"],
+    e: "울릉도에서 독도까지는 약 87km예요. 날씨가 맑으면 울릉도에서 독도가 보이기도 해요." },
+  { q: "독도에서 많이 볼 수 있는 새는 무엇일까요?", a: "괭이갈매기", w: ["펭귄", "타조", "앵무새"],
+    e: "독도에는 괭이갈매기가 많이 살고, 알을 낳고 새끼를 키워요." },
+  { q: "독도는 어떻게 만들어진 섬일까요?", a: "바닷속 화산이 솟아서", w: ["모래가 쌓여서", "산호가 자라서", "땅이 갈라져서"],
+    e: "독도는 아주 오래전 바닷속 화산이 폭발해서 만들어진 화산섬이에요." },
+  { q: "조선 시대에 일본에 가서 울릉도와 독도가 우리 땅이라고 당당히 말한 사람은 누구일까요?", a: "안용복", w: ["이순신", "세종대왕", "유관순"],
+    e: "안용복은 조선 숙종 때 일본에 건너가 울릉도와 독도가 우리 땅임을 알린 용감한 사람이에요." },
+  { q: "신라의 이사부 장군이 신라 땅으로 만든, 울릉도와 독도가 있던 나라는 어디일까요?", a: "우산국", w: ["고구려", "백제", "가야"],
+    e: "이사부 장군은 512년에 우산국을 신라 땅으로 만들었어요. 우산국은 울릉도와 독도를 중심으로 한 나라였어요." },
+  { q: "6·25 전쟁 뒤에 독도를 지키려고 모인 사람들의 모임은 무엇일까요?", a: "독도의용수비대", w: ["독도탐험대", "독도응원단", "독도요리단"],
+    e: "독도의용수비대는 1953년부터 독도를 지킨 용감한 사람들의 모임이에요." },
+  { q: "독도는 소중한 자연을 지키기 위해 무엇으로 지정되어 있을까요?", a: "천연기념물", w: ["놀이공원", "쇼핑몰", "운동장"],
+    e: "독도는 천연기념물 제336호 '독도 천연보호구역'이에요. 귀한 새와 식물이 살고 있어요." },
+  { q: "독도에 실제로 있는 바위 이름은 무엇일까요?", a: "촛대바위", w: ["피자바위", "햄버거바위", "로봇바위"],
+    e: "독도에는 촛대바위, 독립문바위처럼 재미있는 모양의 바위가 많아요." },
+  { q: "1900년에 독도를 울도군에서 맡아 다스린다고 정한 나라는 어디일까요?", a: "대한제국", w: ["고구려", "발해", "고려"],
+    e: "대한제국이 1900년 10월 25일에 칙령 제41호로 독도가 울도군에 속한다고 분명히 밝혔어요." },
+  { q: "독도에서 자라는 식물은 무엇일까요?", a: "해국", w: ["선인장", "벼", "바나나나무"],
+    e: "해국은 바닷바람과 짠 물보라를 잘 견디는 꽃이에요. 독도의 바위틈에서도 자라요." },
+  { q: "독도라는 이름에서 '독'은 어떤 뜻이라는 이야기가 있을까요?", a: "돌", w: ["흙", "얼음", "나무"],
+    e: "'독'은 돌을 뜻하는 옛 사투리에서 왔다는 이야기가 있어요. 그래서 독도는 '돌섬'이라는 뜻이에요." },
+  { q: "울릉도에서 독도에 가려면 무엇을 타야 할까요?", a: "배", w: ["기차", "지하철", "버스"],
+    e: "독도는 바다 위에 있어서 배를 타고 가요. 파도가 높은 날에는 배가 못 갈 수도 있어요." },
+  { q: "독도의 하늘에서 펄럭이는 우리나라 국기는 무엇일까요?", a: "태극기", w: ["해적 깃발", "요리 대회 깃발", "축제 깃발"],
+    e: "독도에는 우리나라 국기인 태극기가 펄럭이고 있어요." },
+  { q: "독도의 두 큰 섬 중에서 더 큰 섬은 어디일까요?", a: "서도", w: ["동도", "똑같아요", "알 수 없어요"],
+    e: "서도가 조금 더 커요. 동도에는 독도경비대와 등대가 있어요." },
+  { q: "독도의 날에 하면 좋은 일은 무엇일까요?", a: "독도의 역사를 배우고 친구들에게 알려요", w: ["독도 이야기를 듣지 않아요", "독도 사진을 모두 지워요", "독도 이름을 마음대로 바꿔 불러요"],
+    e: "독도를 알고 사랑하는 마음을 친구들과 나누면 독도를 지키는 힘이 돼요." }
+];
+const TOTAL = 10;
+
+const $ = id => document.getElementById(id);
+const state = { seen: new Set(), set: [], i: 0, score: 0, tries: 0, locked: false, missed: [] };
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* 다시 풀기: 아직 안 나온 문제를 먼저 뽑고, 모자라면 이미 나온 문제로 채워요 */
+function pickSet() {
+  const all = BANK.map((_, i) => i);
+  const unseen = all.filter(i => !state.seen.has(i));
+  let ids;
+  if (unseen.length >= TOTAL) {
+    ids = shuffle(unseen).slice(0, TOTAL);
+  } else {
+    const rest = all.filter(i => !unseen.includes(i));
+    ids = unseen.concat(shuffle(rest).slice(0, TOTAL - unseen.length));
+    state.seen.clear();
+  }
+  ids.forEach(i => state.seen.add(i));
+  return shuffle(ids).map(i => BANK[i]);
+}
+
+/* ---- 효과음 (웹오디오, 파일 없이 소리를 만들어요) ---- */
+let ac = null, soundOn = true;
+function audio() {
+  if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ac = null; } }
+  if (ac && ac.state === 'suspended') ac.resume();
+  return ac;
+}
+function tone(freq, t0, dur, type, vol) {
+  const c = audio();
+  if (!c || !soundOn) return;
+  const o = c.createOscillator(), g = c.createGain();
+  const s = c.currentTime + t0;
+  o.type = type || 'sine'; o.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, s);
+  g.gain.exponentialRampToValueAtTime(vol || 0.18, s + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, s + dur);
+  o.connect(g); g.connect(c.destination);
+  o.start(s); o.stop(s + dur + 0.05);
+}
+const sfx = {
+  ok()   { tone(660, 0, 0.14); tone(880, 0.12, 0.2); tone(1175, 0.24, 0.32);
+           [0.05, 0.3, 0.5, 0.7].forEach(t => tone(1400 + Math.random() * 900, t, 0.08, 'square', 0.05)); },
+  no()   { tone(220, 0, 0.18, 'triangle', 0.22); tone(165, 0.14, 0.28, 'triangle', 0.22); },
+  done() { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.12, 0.28)); }
+};
+
+/* ---- 폭죽 효과: 양쪽 폭죽, 하늘에서 터지는 불꽃, 색종이 비 ---- */
+const fx = $('fx'), fctx = fx.getContext('2d');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COLORS = ['#ff7eb6', '#b388ff', '#ffd166', '#6ee7b7', '#7dd3fc', '#ff9f68', '#f472b6', '#ffffff'];
+let parts = [], raf = 0;
+const rnd = (a, b) => a + Math.random() * (b - a);
+const pick = () => COLORS[(Math.random() * COLORS.length) | 0];
+
+function sizeFx() {
+  const r = window.devicePixelRatio || 1;
+  fx.width = Math.round(innerWidth * r);
+  fx.height = Math.round(innerHeight * r);
+  fctx.setTransform(r, 0, 0, r, 0, 0);
+}
+addEventListener('resize', sizeFx);
+sizeFx();
+
+function addBurst(x, y, n) {
+  for (let k = 0; k < n; k++) {
+    const ang = rnd(0, Math.PI * 2), sp = rnd(2, 10);
+    parts.push({ x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, g: 0.12, drag: 0.96,
+      life: rnd(55, 95), age: 0, size: rnd(3, 6), c: pick(), shape: Math.random() < 0.3 ? 'star' : 'dot', rot: 0, vr: 0 });
+  }
+  tone(rnd(300, 520), 0, 0.12, 'square', 0.05);
+}
+function addPopper(x, y, dir, n) {
+  for (let k = 0; k < n; k++) {
+    const ang = -Math.PI / 2 + dir * rnd(0.05, 0.75), sp = rnd(10, 24);
+    parts.push({ x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, g: 0.35, drag: 0.95,
+      life: rnd(90, 150), age: 0, size: rnd(6, 11), c: pick(), shape: Math.random() < 0.25 ? 'star' : 'rect', rot: rnd(0, 6), vr: rnd(-0.3, 0.3) });
+  }
+  tone(rnd(180, 260), 0, 0.1, 'square', 0.07);
+}
+function addRain(n) {
+  for (let k = 0; k < n; k++) {
+    parts.push({ x: rnd(0, innerWidth), y: rnd(-80, -10), vx: rnd(-1, 1), vy: rnd(1.5, 4), g: 0.03, drag: 1,
+      life: rnd(150, 230), age: 0, size: rnd(6, 11), c: pick(), shape: Math.random() < 0.2 ? 'star' : 'rect', rot: rnd(0, 6), vr: rnd(-0.2, 0.2) });
+  }
+}
+function drawStar(x, y, r) {
+  fctx.beginPath();
+  for (let k = 0; k < 10; k++) {
+    const rad = k % 2 ? r * 0.45 : r, a = -Math.PI / 2 + k * Math.PI / 5;
+    fctx.lineTo(x + Math.cos(a) * rad, y + Math.sin(a) * rad);
+  }
+  fctx.closePath(); fctx.fill();
+}
+function loop() {
+  fctx.clearRect(0, 0, innerWidth, innerHeight);
+  parts = parts.filter(p => p.age < p.life && p.y < innerHeight + 40);
+  for (const p of parts) {
+    p.vx *= p.drag; p.vy = p.vy * p.drag + p.g;
+    p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.age++;
+    const left = 1 - p.age / p.life;
+    fctx.globalAlpha = left < 0.3 ? left / 0.3 : 1;
+    fctx.fillStyle = p.c;
+    if (p.shape === 'dot') { fctx.beginPath(); fctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); fctx.fill(); }
+    else if (p.shape === 'star') drawStar(p.x, p.y, p.size * 1.3);
+    else { fctx.save(); fctx.translate(p.x, p.y); fctx.rotate(p.rot); fctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2); fctx.restore(); }
+  }
+  fctx.globalAlpha = 1;
+  if (parts.length) raf = requestAnimationFrame(loop);
+  else { raf = 0; fctx.clearRect(0, 0, innerWidth, innerHeight); }
+}
+function celebrate(big) {
+  const k = reduceMotion ? 0.25 : 1;
+  const m = big ? 2 : 1;
+  const W = innerWidth, H = innerHeight;
+  addPopper(0, H, 1, Math.round(90 * k * m));
+  addPopper(W, H, -1, Math.round(90 * k * m));
+  addRain(Math.round(110 * k * m));
+  const bursts = Math.max(1, Math.round(4 * k * m));
+  for (let b = 0; b < bursts; b++) {
+    setTimeout(() => addBurst(rnd(W * 0.15, W * 0.85), rnd(H * 0.1, H * 0.5), Math.round(80 * (reduceMotion ? 0.4 : 1))), 150 + b * 260);
+  }
+  if (parts.length > 2500) parts = parts.slice(-2500);
+  if (!raf) raf = requestAnimationFrame(loop);
+}
+/* setTimeout로 터지는 불꽃도 화면을 다시 그리게 해요 */
+const _addBurst = addBurst;
+addBurst = function (x, y, n) { _addBurst(x, y, n); if (!raf) raf = requestAnimationFrame(loop); };
+
+/* ---- 화면 전환 ---- */
+function show(name) {
+  ['start', 'quiz', 'result'].forEach(id => { $(id).hidden = id !== name; });
+}
+
+function startGame() {
+  state.set = pickSet();
+  state.i = 0; state.score = 0; state.missed = [];
+  show('quiz');
+  renderQ();
+}
+
+function setFeedback(kind, msg, exp) {
+  const fb = $('feedback');
+  fb.className = 'feedback ' + kind;
+  $('fbMsg').textContent = msg;
+  const e = $('fbExp');
+  if (exp) { e.textContent = exp; e.hidden = false; } else { e.textContent = ''; e.hidden = true; }
+}
+
+function renderQ() {
+  const item = state.set[state.i];
+  state.tries = 0; state.locked = false;
+  $('qNum').textContent = (state.i + 1) + ' / ' + TOTAL;
+  $('scoreNow').textContent = '점수 ' + state.score;
+  $('barFill').style.width = (state.i / TOTAL * 100) + '%';
+  $('barWrap').setAttribute('aria-valuenow', String(state.i));
+  $('qText').textContent = item.q;
+  $('nextBtn').hidden = true;
+  setFeedback('idle', '보기를 눌러 답을 골라 보세요.', '');
+
+  const box = $('choices');
+  box.textContent = '';
+  const marks = ['①', '②', '③', '④'];
+  shuffle([item.a, ...item.w]).forEach((text, idx) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'choice';
+    const n = document.createElement('span'); n.className = 'no'; n.textContent = marks[idx];
+    const t = document.createElement('span'); t.className = 'txt'; t.textContent = text;
+    b.append(n, t);
+    b.addEventListener('click', () => choose(b, text));
+    box.appendChild(b);
+  });
+}
+
+function choose(btn, text) {
+  if (state.locked || btn.disabled) return;
+  const item = state.set[state.i];
+  state.tries++;
+  if (text === item.a) {
+    state.locked = true;
+    if (state.tries === 1) state.score++;
+    $('scoreNow').textContent = '점수 ' + state.score;
+    document.querySelectorAll('.choice').forEach(c => {
+      c.disabled = true;
+      if (c === btn) c.classList.add('ok'); else if (!c.classList.contains('no-pick')) c.classList.add('dim');
+    });
+    setFeedback('ok', state.tries === 1 ? '정답이에요! 한 번에 맞혔어요.' : '정답이에요! 끝까지 해냈어요.', item.e);
+    sfx.ok();
+    celebrate(false);
+    $('barFill').style.width = ((state.i + 1) / TOTAL * 100) + '%';
+    $('barWrap').setAttribute('aria-valuenow', String(state.i + 1));
+    const nb = $('nextBtn');
+    nb.textContent = state.i === TOTAL - 1 ? '결과 보기' : '다음 문제';
+    nb.hidden = false;
+    nb.focus({ preventScroll: false });
+  } else {
+    if (state.tries === 1) state.missed.push(item);
+    btn.disabled = true;
+    btn.classList.add('no-pick');
+    setFeedback('no', '다시 생각해보세요.', '');
+    sfx.no();
+  }
+}
+
+function next() {
+  if (state.i < TOTAL - 1) { state.i++; renderQ(); }
+  else showResult();
+}
+
+function showResult() {
+  const s = state.score;
+  $('finalScore').textContent = s;
+  $('finalMsg').textContent =
+    s === TOTAL ? '만점이에요! 독도 박사님이에요.' :
+    s >= 8 ? '대단해요! 독도를 아주 잘 알고 있어요.' :
+    s >= 5 ? '잘했어요! 틀린 문제를 살펴보고 다시 도전해 봐요.' :
+    '괜찮아요. 해설을 읽고 다시 도전하면 더 잘할 수 있어요.';
+  const list = $('missedList');
+  list.textContent = '';
+  state.missed.forEach(m => {
+    const li = document.createElement('li');
+    const q = document.createElement('div'); q.textContent = m.q;
+    const a = document.createElement('div'); a.className = 'muted';
+    const strong = document.createElement('strong'); strong.textContent = m.a;
+    a.append('정답: ', strong);
+    li.append(q, a);
+    list.appendChild(li);
+  });
+  $('missedWrap').hidden = state.missed.length === 0;
+  show('result');
+  sfx.done();
+  if (s >= 5) celebrate(true);
+}
+
+$('startBtn').addEventListener('click', () => { audio(); startGame(); });
+$('nextBtn').addEventListener('click', next);
+$('retryBtn').addEventListener('click', startGame);
+$('homeBtn').addEventListener('click', () => show('start'));
+$('soundBtn').addEventListener('click', e => {
+  soundOn = !soundOn;
+  e.currentTarget.setAttribute('aria-pressed', String(soundOn));
+  e.currentTarget.textContent = soundOn ? '소리 켜짐' : '소리 꺼짐';
+  if (soundOn) sfx.ok();
+});
+</script>
+</body>
+</html>
