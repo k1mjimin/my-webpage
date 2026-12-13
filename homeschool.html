@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>나만의 한자 서당</title>
+<meta name="claude:search" content="한문 문장을 끊어 읽고 글자별 음·훈과 해석을 보여 주는 학습 앱입니다. 한자 검색, 단어장 저장, 음 맞히기와 해석 고르기 퀴즈, 사자성어와 명심보감 예문, 품사·허사·문장 유형·수사법 문법 노트와 문법 퀴즈가 들어 있습니다. 한자 학습 카드 앱과 비슷합니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap">
+<style>
+:root{--bg:#f7f3ea;--card:#fffdf7;--ink:#2b2620;--mut:#7a6f60;--ac:#9c3b2e;--line:#e2d9c6;--ok:#2f7d4f;--bad:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a16;--card:#292520;--ink:#efe8da;--mut:#a89c88;--ac:#e08a79;--line:#3d372e;--ok:#6cc58d;--bad:#f2877f}}
+:root[data-theme="dark"]{--bg:#1d1a16;--card:#292520;--ink:#efe8da;--mut:#a89c88;--ac:#e08a79;--line:#3d372e;--ok:#6cc58d;--bad:#f2877f}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;line-height:1.6}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font:700 24px "Noto Serif KR",serif;margin:4px 0 2px}.sub{color:var(--mut);font-size:13px;margin:0 0 12px}
+nav{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto}
+nav button,.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;font-size:14px;cursor:pointer;white-space:nowrap}
+nav button.on,.btn.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:10px;font:16px "Noto Serif KR",serif}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{font-size:13px;padding:5px 10px}
+.flow{display:flex;flex-wrap:wrap;align-items:flex-start;row-gap:10px}
+.ch{width:54px;text-align:center;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:4px 0;cursor:pointer;color:var(--ink)}
+.ch b{display:block;font:400 28px "Noto Serif KR",serif;line-height:1.2}.ch span{display:block;font-size:12px;color:var(--ac)}.ch i{display:block;font-size:10px;color:var(--mut);font-style:normal}
+.gap{width:8px;align-self:stretch;cursor:pointer;border:0;background:none;position:relative;padding:0}
+.gap.br{width:22px}.gap.br::after{content:"/";position:absolute;left:5px;top:12px;color:var(--ac);font-weight:700}
+.gap:hover{background:var(--line)}
+.read{margin:10px 0 4px;font-size:15px}.read em{font-style:normal;color:var(--ac);font-weight:700}
+.lbl{font-size:12px;color:var(--mut);margin-top:10px}
+.det h2{font:400 56px "Noto Serif KR",serif;margin:0}.det li{margin:2px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.res{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}.res:first-child{border-top:0}
+.res b{font:400 32px "Noto Serif KR",serif;width:44px;text-align:center}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;border-radius:8px;font-size:15px;cursor:pointer}
+.opt.ok{border-color:var(--ok);color:var(--ok)}.opt.no{border-color:var(--bad);color:var(--bad)}
+.q{font:400 30px "Noto Serif KR",serif}.q mark{background:none;color:var(--ac);font-weight:700;text-decoration:underline}
+.gx{font:400 19px "Noto Serif KR",serif;margin-top:8px}summary{cursor:pointer;font-weight:700}details p{margin:8px 0}.mut{color:var(--mut);font-size:13px}a{color:var(--ac)}
+</style>
+</head>
+<body>
+<main>
+<h1>나만의 한자 서당</h1>
+<p class="sub">끊어 읽기, 글자별 음·훈, 해석에 문법 노트와 퀴즈까지 한 곳에서.</p>
+<nav id="nav"></nav>
+<section id="v"></section>
+<p class="mut">내장 예문은 공개된 고전 원문이며 풀이는 이 앱이 직접 쓴 것입니다. 공부할 때는 <a href="https://db.itkc.or.kr" target="_blank" rel="noopener">한국고전종합DB</a>와 대조해 보세요.</p>
+</main>
+<script>
+(()=>{
+"use strict";
+const D={
+'溫':['온','따뜻할,익힐,온순할','水(氵)',13],'故':['고','연고,옛,일부러,죽을','攴(攵)',9],'知':['지','알,지혜,맡을','矢',8],'新':['신','새,처음,새로울','斤',13],
+'苦':['고','쓸,괴로울,애쓸','艸(艹)',9],'盡':['진','다할,비울,극진할','皿',14],'甘':['감','달,맛있을,즐길','甘',5],'來':['래','올,앞으로,부를','人',8],
+'愚':['우','어리석을,어리석은 사람','心',13],'公':['공','공변될,공적일,어른','八',4],'移':['이','옮길,변할,모낼','禾',11],'山':['산','메,뫼','山',3],
+'爲':['위','할,될,위할','爪',12],'善':['선','착할,잘할,좋을','口',12],'者':['자','놈,사람,것','老(耂)',9],'天':['천','하늘,임금','大',4],
+'報':['보','갚을,알릴,대답할','土',12],'之':['지','갈,~의,이것','丿',4],'以':['이','써,~로써,까닭','人',5],'福':['복','복,상서로울','示',14],
+'不':['불','아닐,아니할','一',4,'부 (ㄷ·ㅈ 앞)'],'禍':['화','재앙,화','示',14],'見':['견','볼,당할,나타날','見',7,'현 (뵐 현)'],'如':['여','같을,갈,만일','女',6],
+'渴':['갈','목마를,갈증','水(氵)',12],'聞':['문','들을,소문,알려질','耳',14],'惡':['악','악할,모질','心',12,'오 (미워할 오)'],'聾':['롱','귀먹을,귀머거리','耳',22],
+'學':['학','배울,학문','子',16],'孝':['효','효도,상복','子',7],'心':['심','마음,가운데','心',4],'水':['수','물,강','水',4],'人':['인','사람,남','人',2]};
+const S=[
+{t:'溫故/知新',k:'사자성어',i:'옛것을 익혀서 새로운 것을 안다. 지난 지식을 바탕으로 새 지식을 얻는다는 뜻이다.'},
+{t:'苦盡/甘來',k:'사자성어',i:'쓴 것이 다하면 단 것이 온다. 고생 끝에 즐거움이 온다는 뜻이다.'},
+{t:'愚公/移山',k:'사자성어',i:'우공이 산을 옮긴다. 꾸준히 노력하면 큰일도 이룰 수 있다는 뜻이다.'},
+{t:'爲善者/天報之以福/爲不善者/天報之以禍',k:'명심보감 계선편',i:'선을 행하는 사람에게는 하늘이 복으로 갚아 주고, 선을 행하지 않는 사람에게는 하늘이 재앙으로 갚아 준다.'},
+{t:'見善/如渴/聞惡/如聾',k:'명심보감',i:'선한 것을 보면 목마른 듯이 구하고, 악한 것을 들으면 귀먹은 듯이 하라.'}];
+const CJK=/[\u3400-\u9fff]/;
+let cur={chars:[],br:new Set(),interp:'',idx:-1},det=null,tab='read',qz=null,qm='eum';
+let book=[];try{book=JSON.parse(localStorage.getItem('hjs')||'[]')}catch(e){}
+const persist=()=>{try{localStorage.setItem('hjs',JSON.stringify(book))}catch(e){}};
+const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+function parse(t){const chars=[],br=new Set();for(const c of t){if(CJK.test(c))chars.push(c);else if(chars.length)br.add(chars.length-1)}return{chars,br}}
+function chunks(c){const o=[];let a=[];c.chars.forEach((h,i)=>{a.push(h);if(c.br.has(i)||i==c.chars.length-1){o.push(a);a=[]}});return o}
+const eum=h=>D[h]?D[h][0]:'?';
+function setCur(t,interp,idx){const p=parse(t);cur={chars:p.chars,br:p.br,interp:interp||'',idx:idx==null?-1:idx};det=null}
+function nav(){const n=$('#nav');n.innerHTML='';[['read','해석'],['note','예문으로 배우기'],['search','한자 검색'],['gram','문법 노트'],['book','단어장 ('+book.length+')'],['quiz','퀴즈']].forEach(([k,l])=>{const b=E('button',tab==k?'on':'',l);b.onclick=()=>{tab=k;render()};n.append(b)})}
+const $=s=>document.querySelector(s);
+function detail(h){const w=E('div','card det');if(!h)return w;const d=D[h];w.append(E('h2','',h));
+if(!d){w.append(E('p','mut','내장 사전에 없는 글자예요. 아래 링크에서 확인해 보세요.'))}else{
+const ul=E('ul');d[1].split(',').forEach(m=>ul.append(E('li','',m+' '+d[0])));w.append(E('div','lbl','뜻(훈·음)'),ul);
+if(d[4])w.append(E('div','','다른 음: '+d[4]));w.append(E('div','','부수: '+d[2]+' · 획수: '+d[3]+'획'))}
+const a=E('a','','네이버 한자사전에서 보기');a.href='https://hanja.dict.naver.com/search?query='+encodeURIComponent(h);a.target='_blank';a.rel='noopener';w.append(E('div','lbl','외부 링크'),a);return w}
+function viewRead(v){
+const c=E('div','card');const ta=E('textarea');ta.rows=2;ta.placeholder='한문 문장을 입력하세요 (예: 學而時習之)';ta.value=cur.idx<0?cur.chars.join(''):'';c.append(ta);
+const r=E('div','row');r.style.marginTop='8px';const go=E('button','btn pri','해석하기');go.onclick=()=>{setCur(ta.value,'',-1);render()};r.append(go);c.append(r);
+c.append(E('div','lbl','기본 예문'));const ch=E('div','chips');S.forEach((s,i)=>{const b=E('button','btn chip',s.t.replace(/\//g,''));b.onclick=()=>{setCur(s.t,s.i,i);render()};ch.append(b)});c.append(ch);v.append(c);
+const dc=E('div','card');dc.append(E('div','lbl','한국고전종합DB에서 찾아보기'));const dq=E('input');dq.type='text';dq.placeholder='검색할 한문 (예: 溫故知新)';dq.value=cur.chars.join('');dc.append(dq);const dr=E('div','row');dr.style.marginTop='8px';
+const a1=E('a','btn pri','고전DB 열기 (문장 복사)');a1.href='https://db.itkc.or.kr';a1.target='_blank';a1.rel='noopener';a1.style.textDecoration='none';a1.onclick=()=>{try{navigator.clipboard.writeText(dq.value).catch(()=>{})}catch(e){}};
+const a2=E('a','btn','구글로 고전DB 안에서 검색');a2.target='_blank';a2.rel='noopener';a2.style.textDecoration='none';const up=()=>{a2.href='https://www.google.com/search?q='+encodeURIComponent('site:db.itkc.or.kr '+dq.value)};dq.oninput=up;up();dr.append(a1,a2);dc.append(dr);dc.append(E('div','mut','고전DB 자체 검색 주소는 확인하지 못해, 문장을 복사해 열거나 구글의 사이트 검색으로 찾아요.'));v.append(dc);
+if(!cur.chars.length)return;
+const o=E('div','card');if(cur.idx>=0)o.append(E('div','mut',S[cur.idx].k));
+o.append(E('div','lbl','① 끊어 읽기 (글자 사이를 누르면 끊김이 바뀌어요)'));
+const f=E('div','flow');cur.chars.forEach((h,i)=>{const b=E('button','ch');b.append(E('b','',h),E('span','',eum(h)),E('i','',D[h]?D[h][1].split(',')[0]:'?'));b.onclick=()=>{det=h;render()};f.append(b);
+if(i<cur.chars.length-1){const g=E('button','gap'+(cur.br.has(i)?' br':''));g.onclick=()=>{cur.br.has(i)?cur.br.delete(i):cur.br.add(i);render()};f.append(g)}});o.append(f);
+const rd=E('div','read');rd.append(E('span','mut','음 읽기: '));rd.append(E('em','',chunks(cur).map(a=>a.map(eum).join('')).join(' / ')));o.append(rd);
+o.append(E('div','lbl','② 글자별 음·훈은 글자를 눌러 자세히 볼 수 있어요'));
+o.append(E('div','lbl','③ 해석'));
+if(cur.idx>=0){o.append(E('div','',cur.interp))}else{const t=E('textarea');t.rows=2;t.placeholder='내가 이해한 해석을 적어 보세요';t.value=cur.interp;t.oninput=()=>cur.interp=t.value;o.append(t)}
+const sv=E('button','btn pri','내 단어장에 저장');sv.style.marginTop='10px';sv.onclick=()=>{const tx=chunks(cur).map(a=>a.join('')).join('/');if(!book.some(b=>b.t==tx)){book.unshift({t:tx,i:cur.interp});persist()}tab='book';render()};o.append(sv);v.append(o);
+if(det)v.append(detail(det))}
+function viewSearch(v){const c=E('div','card');const i=E('input');i.type='text';i.placeholder='한자·음·훈으로 검색 (예: 知, 지, 알)';i.value=window._q||'';c.append(i);const out=E('div');c.append(out);v.append(c);
+const run=()=>{window._q=i.value.trim();out.innerHTML='';const q=window._q;if(!q)return;
+const m=Object.keys(D).filter(h=>h==q||D[h][0]==q||D[h][1].includes(q));
+if(!m.length){out.append(E('p','mut','내장 사전에 없어요.'));if(CJK.test(q)){out.append(detail(q[0]))}return}
+m.forEach(h=>{const d=D[h],r=E('div','res');r.append(E('b','',h));const t=E('div');t.append(E('div','',d[1].split(',').map(x=>x+' '+d[0]).join(' · ')),E('div','mut','부수 '+d[2]+' · '+d[3]+'획'+(d[4]?' · 다른 음 '+d[4]:'')));r.append(t);r.onclick=()=>{det=h;render()};out.append(r)})};
+i.oninput=run;run();if(det&&tab=='search')v.append(detail(det))}
+function viewBook(v){if(!book.length){v.append(E('div','card mut','저장한 문장이 아직 없어요. 해석 화면에서 저장해 보세요.'));return}
+book.forEach((b,n)=>{const c=E('div','card');c.append(E('div','q',b.t.replace(/\//g,' / ')));c.append(E('div','mut',b.t.split('/').map(s=>[...s].map(eum).join('')).join(' / ')));
+const a=E('div','');a.style.display='none';a.textContent=b.i||'(해석을 적지 않았어요)';c.append(a);const r=E('div','row');r.style.marginTop='8px';
+const s=E('button','btn','해석 보기');s.onclick=()=>{a.style.display=a.style.display=='none'?'block':'none'};const d=E('button','btn','삭제');d.onclick=()=>{book.splice(n,1);persist();render()};const o=E('button','btn','다시 해석');o.onclick=()=>{setCur(b.t,b.i,-1);cur.idx=-1;tab='read';render()};r.append(s,o,d);c.append(r);v.append(c)})}
+function newQ(){if(qm=='gram'){const g=rnd(GQ);qz={g,ans:g.a,ops:shuf([g.a,...g.o]),done:false};return}const P=qs=='mine'?book.map(b=>({t:b.t,i:b.i})):S;if(qm=='eum'){const s=rnd(P.filter(x=>[...x.t].some(h=>D[h]))),cs=[...s.t.replace(/\//g,'')].filter(h=>D[h]),h=rnd(cs);const ans=D[h][0];const ops=shuf([...new Set([ans,...shuf([...new Set(Object.values(D).map(d=>d[0]))].filter(x=>x!=ans)).slice(0,3)])]);qz={s,h,ans,ops,done:false}}
+else{const s=rnd(P.filter(x=>x.i));const ops=shuf([s.i,...shuf([...new Set([...P,...S].map(x=>x.i).filter(i=>i&&i!=s.i))]).slice(0,3)]);qz={s,ans:s.i,ops,done:false}}}
+let score=[0,0],qs='rand';
+function viewQuiz(v){const sc=E('div','row');sc.style.marginBottom='10px';[['rand','랜덤 퀴즈'],['mine','내 문장 퀴즈']].forEach(([k,l])=>{const b=E('button','btn'+(qs==k?' pri':''),l);b.onclick=()=>{qs=k;if(k=='mine'&&qm=='gram')qm='eum';qz=null;score=[0,0];render()};sc.append(b)});v.append(sc);const m=E('div','row');m.style.marginBottom='10px';[['eum','음 맞히기'],['mean','해석 고르기'],...(qs=='mine'?[]:[['gram','문법 퀴즈']])].forEach(([k,l])=>{const b=E('button','btn'+(qm==k?' pri':''),l);b.onclick=()=>{qm=k;qz=null;render()};m.append(b)});v.append(m);
+if(qs=='mine'){const ok=qm=='eum'?book.some(b=>[...b.t].some(h=>D[h])):book.some(b=>b.i);if(!ok){v.append(E('div','card mut',book.length?'저장한 문장 중 이 퀴즈를 낼 수 있는 문장이 없어요. 해석 고르기는 내 해석을 적어 저장한 문장이 있어야 해요.':'단어장에 저장한 문장이 아직 없어요. 해석 탭에서 문장을 저장해 보세요.'));return}}
+if(!qz)newQ();const c=E('div','card');c.append(E('div','mut','맞힌 수 '+score[0]+' / '+score[1]));
+const q=E('div','q');if(qm=='eum'){c.append(E('div','lbl','밑줄 친 글자의 음은?'));[...qz.s.t.replace(/\//g,' ')].forEach(ch=>{if(ch==qz.h&&!qz.m){const k=E('mark','',ch);q.append(k);qz.m=1}else q.append(document.createTextNode(ch))});qz.m=0}
+else if(qm=='gram'){c.append(E('div','lbl',qz.g.k));q.textContent=qz.g.q}else{c.append(E('div','lbl','알맞은 해석은?'));q.textContent=qz.s.t.replace(/\//g,' ')}c.append(q);
+qz.ops.forEach(o=>{const b=E('button','opt',o);b.onclick=()=>{if(qz.done)return;qz.done=true;score[1]++;if(o==qz.ans){score[0]++;b.classList.add('ok')}else{b.classList.add('no');[...c.querySelectorAll('.opt')].forEach(x=>{if(x.textContent==qz.ans)x.classList.add('ok')})}
+if(qm=='gram')c.append(E('div','mut',qz.g.e));if(qm=='eum'&&D[qz.h][4])c.append(E('div','mut','참고: 이 글자는 '+D[qz.h][4]+'로도 읽어요.'));const nx=E('button','btn pri','다음 문제');nx.style.marginTop='8px';nx.onclick=()=>{qz=null;render()};c.append(nx)};c.append(b)});v.append(c)}
+const NOTES=[
+['품사 한눈에','실사(뜻이 있음): 명사·대명사·수사·동사·형용사·부사 / 허사(문법 기능만): 개사·접속사·어조사·감탄사. 같은 글자도 쓰임에 따라 실사가 되기도 허사가 되기도 해요.',[['夫差 / 逝者如斯夫','앞의 夫는 남편(실사), 뒤의 夫는 감탄의 어조사(허사)']]],
+['대명사','인칭(我·吾·爾·汝), 지시(彼·此·斯·其), 의문(誰·孰·何·安·奚), 특수(或=어떤 사람, 莫=어떤 것도 없음, 某=아무개). 한문의 대명사는 상태나 동작을 대신하는 것도 포함해요.',[['三人行, 必有我師焉','세 사람이 가면 반드시 나의 스승이 있다.'],['或勞心, 或勞力','어떤 사람은 마음을 수고롭게 하고, 어떤 사람은 힘을 수고롭게 한다.'],['追我者誰也','나를 쫓는 자는 누구인가.']]],
+['조동사','동사 앞에서 돕는 동사예요. 가능(能·可·得), 원망(欲·願), 당연(當), 피동(被·見), 사동(使·令·敎·遣·俾).',[['盆成括見殺','분성괄이 죽임을 당했다. (피동)'],['賢婦令夫貴','어진 아내가 남편으로 하여금 귀해지게 했다. (사동)']]],
+['품사의 활용','한 단어가 문맥에서 임시로 다른 품사처럼 쓰이는 현상이에요. 之(동사·대명사·어조사)처럼 형태만 같은 동형어는 활용이 아니에요. 학계에서 논란이 있어, 개념 암기보다 “한 글자가 여러 품사·뜻으로 쓰인다”는 점을 이해하는 게 좋아요.',[['君子不器','不 뒤의 명사는 동사 → 군자는 하나의 쓰임에 국한되지 않는다.'],['孟嘗君客我','명사의 의동 → 맹상군이 나를 문객으로 여겼다.'],['孔子登東山而小魯','형용사의 의동 → 魯나라를 작다고 여겼다.'],['項伯殺人, 臣活之','동사의 사동 → 제가 그를 살려 주었다.'],['吾日三省吾身','명사의 부사어 활용 → 날마다 살핀다.']]],
+['개사','명사류 앞에서 처소·대상·도구·시간·원인·비교를 나타내요. 於·于·乎, 以(도구·자격·대상·원인·시간, 以A爲B=A를 B로 여기다), 自·由·從(기점).',[['霜葉紅於二月花','서리 맞은 잎이 이월의 꽃보다 붉다. (비교)'],['以羊易之','양으로써 그것을 바꿔라.'],['有朋自遠方來','벗이 먼 곳에서 오다. (기점)']]],
+['접속사','而(순접·역접), 以(선후·상태), 與(병렬), 且(점층), 則(가정·인과). 개사 以는 [以+명사류], 접속사 以는 [A以B] 구조예요.',[['任重而道遠','책임이 무겁고 길이 멀다.'],['水至淸, 則無魚','물이 지극히 맑으면 물고기가 없다.'],['仁且智','어질고 또 지혜롭다.']]],
+['어조사','也(판단·휴지), 矣(진술·감탄), 耳·已·而已(한정), 乎(의문·반어), 與·歟(의문·감탄), 哉(감탄·의문·청유), 之(수식·도치 표지), 者(~하는 사람·제시), 所(~하는 바), 夫(문두 의론·문말 감탄).',[['仁, 人心也','인은 사람의 마음이다.'],['夫子之道, 忠恕而已','선생님의 도는 충과 서일 따름이다.'],['何罪之有','어찌 죄가 있겠는가? (之는 목적어 도치 표지)'],['智者不惑','지혜로운 자는 미혹되지 않는다.']]],
+['감탄사','문장 밖에 독립해 부름·느낌·놀람·응답을 나타내요. 嗚呼, 噫, 惡(오), 諾(응답).',[['噫! 天喪予','아! 하늘이 나를 버렸구나.'],['諾! 吾將問之','알았소, 내가 여쭈어 보겠소.']]],
+['문장 유형','평서(긍정·부정·비교·가정·피동·사동·한정), 의문(의문사 誰·孰·何·安·奚 / 어조사 乎·與 / 반문), 명령(금지 勿·無·莫, 청유 願·請, 권유 其), 감탄(嗚呼·噫, 乎·哉).',[['非禮勿聽','예가 아니면 듣지 말라. (금지)'],['漢陽中, 誰最富?','한양 안에서 누가 가장 부자인가? (의문사)'],['愚哉! 汝也','어리석구나, 너는! (감탄)']]],
+['생략·도치','생략은 주어가 가장 많고 앞 문장을 이은 생략이 대부분이에요. 의문대명사나 부정문의 대명사가 목적어이면 서술어 앞으로 도치돼요.',[['曾子曰: 吾日三省吾身, (吾)爲人謀而不忠乎?','생략된 주어는 앞에 나온 吾'],['莫我知也夫','나를 알아주는 이가 없구나. (我가 知 앞으로)'],['誰可伐者','누구를 정벌할 만한가? (誰가 목적어)']]],
+['수사법','비유(빗댐), 대우(짝 맞춤), 과장, 도치, 연쇄(앞말을 받아 이음), 점층(강도를 높임), 비교.',[['君子之交, 淡如水','비유'],['學而不思則罔, 思而不學則殆','대우'],['天時不如地利, 地利不如人和','연쇄'],['百聞不如一見','비교'],['積屍成山, 流血成川','과장']]]];
+const GQ=[
+['君子不器','밑줄 친 器의 쓰임은?','동사로 활용된 명사',['명사 그대로','형용사','부사어'],'不 뒤의 명사는 동사로 쓰여요. “군자는 하나의 쓰임에 국한되지 않는다.”'],
+['吾日三省吾身','밑줄 친 日의 쓰임은?','부사어로 활용된 명사(날마다)',['명사(날)','동사','접속사'],'동사 앞에서 시간을 나타내는 명사는 부사어처럼 쓰여요.'],
+['孔子登東山而小魯','밑줄 친 小의 쓰임은?','형용사의 의동용법(작다고 여기다)',['형용사 그대로(작다)','동사의 사동용법','명사'],'의동용법은 목적어를 “~라고 여기다”로 풀어요.'],
+['孟嘗君客我','밑줄 친 客의 쓰임은?','명사의 의동용법(문객으로 여기다)',['명사 그대로','동사의 사동용법','부사어'],'명사가 목적어를 “~로 여기다”는 뜻의 동사로 쓰였어요.'],
+['項伯殺人, 臣活之','밑줄 친 活의 쓰임은?','동사의 사동용법(살려 주다)',['명사처럼 쓰임','형용사의 의동용법','접속사'],'자동사가 목적어와 함께 오면 사동으로 활용된 경우가 많아요.'],
+['養心莫善於寡欲','밑줄 친 莫의 품사는?','특수 대명사(어떤 것도 없음)',['부정부사','접속사','개사'],'선진 시대 莫은 무정대명사로, 한대 이후에는 不·勿처럼도 쓰여요.'],
+['雪色白於紙','밑줄 친 於의 품사와 뜻은?','개사(비교: ~보다)',['접속사(병렬)','어조사(감탄)','감탄사'],'형용사 뒤의 [於+명사]는 비교를 나타내요.'],
+['人與人相愛 則不相賊','밑줄 친 與의 품사는?','접속사',['개사','어조사','감탄사'],'與는 단어와 단어를 병렬로 이어 주는 접속사로 쓰였어요.'],
+['噫! 天喪予','밑줄 친 噫의 품사는?','감탄사',['어조사','부사','대명사'],'문장 밖에서 탄식을 나타내는 독립 성분이에요.'],
+['逝者如斯夫','밑줄 친 夫는 실사일까 허사일까?','허사(감탄의 어조사)',['실사(남편)','허사(접속사)','실사(대명사)'],'문장 끝의 夫는 감탄 어기예요. 夫婦의 夫는 실사예요.'],
+['莫見乎隱','밑줄 친 乎의 품사는?','개사(~에서)',['어조사(의문)','접속사','감탄사'],'같은 乎라도 匹夫猶不欲食言 況至尊乎의 乎는 어조사, 여기서는 개사예요.'],
+['非禮勿聽','문장 유형은?','명령문(금지)',['평서문','의문문','감탄문'],'勿·無·莫은 금지의 명령을 나타내요.'],
+['嗚呼哀哉','문장 유형은?','감탄문',['평서문','의문문','명령문'],'嗚呼와 哉가 감탄의 어기를 나타내요.'],
+['漢陽中, 誰最富?','문장 유형은?','의문문(의문사 사용)',['평서문','명령문','감탄문'],'誰 같은 의문사가 쓰였어요.'],
+['學而不思則罔, 思而不學則殆','수사법은?','대우',['비유','과장','점층'],'자수와 구법이 비슷한 구절을 짝 지어 표현했어요.'],
+['天時不如地利, 地利不如人和','수사법은?','연쇄',['비유','과장','도치'],'앞 구절의 끝말을 뒤에서 받아 이어 가요.'],
+['君子之交, 淡如水','수사법은?','비유',['대우','과장','연쇄'],'군자의 사귐을 물에 빗대었어요.'],
+['積屍成山, 流血成川','수사법은?','과장',['비유','점층','비교'],'사실을 크게 부풀려 표현했어요.'],
+['曾子曰: 吾日三省吾身, 爲人謀而不忠乎?','爲人謀 앞에 생략된 주어는?','吾(앞 문장의 주어)',['人','君子','朋友'],'앞 문장에 이미 나온 주어를 이어 받아 생략했어요.']
+].map(x=>({q:x[0],k:x[1],a:x[2],o:x[3],e:x[4]}));
+function viewGram(v){v.append(E('p','mut','항목을 눌러 펼쳐 보세요. 퀴즈 탭의 “문법 퀴즈”로 바로 연습할 수 있어요.'));NOTES.forEach(g=>{const d=E('details','card');d.append(E('summary','',g[0]),E('p','',g[1]));g[2].forEach(x=>{const r=E('div');r.append(E('div','gx',x[0]),E('div','mut',x[1]));d.append(r)});v.append(d)})}
+const EX=[
+['① 품사',[
+['실사와 허사','실사는 혼자서 뜻을 가진 단어(명사·대명사·수사·동사·형용사·부사), 허사는 문법 기능만 하는 단어(개사·접속사·어조사·감탄사)예요.',[['三人行, 必有我師焉.','세 사람이 길을 가면 반드시 내 스승이 있다.']]],
+['대명사','인칭(吾·我·爾·汝), 지시(此·彼·是·其), 의문(誰·孰·何·奚)이 기본이고, 或(어떤 사람)·莫(아무도 ~없다)·某(아무개)는 특수 대명사예요.',[['養心莫善於寡欲.','마음을 기르는 데는 욕심을 줄이는 것보다 좋은 것이 없다.']]],
+['조동사','가능 能·可·得, 원망 欲·願, 당연 當, 피동 被·見, 사동 使·令·敎·遣·俾. 동사 앞에서 도와줘요.',[['樹欲靜而風不止.','나무는 고요하고자 하나 바람이 그치지 않는다.']]]]],
+['② 품사의 활용',[
+['명사가 동사로','不·所 뒤나 能·可·足·欲 뒤의 명사는 동사처럼 풀어요.',[['君子不器.','군자는 한 가지 쓰임에 갇힌 그릇이 되지 않는다.']]],
+['사동과 의동','사동은 ~하게 하다, 의동은 ~라고 여기다예요. 명사·형용사·동사에서 두루 나타나요.',[['孔子登東山而小魯.','공자는 동산에 올라 노나라를 작게 여겼다.']]],
+['명사가 부사처럼','방위·도구·비유를 나타내며 동사 앞에서 꾸며 줘요.',[['天下雲集而響應.','천하 사람들이 구름처럼 모이고 메아리처럼 호응했다.']]],
+['동형어 주의','之는 동사(가다)·대명사(이것)·어조사(~의)가 서로 다른 단어예요. 활용이 아니라 모양만 같은 별개 단어로 봐요.',[['牛何之?','소를 어디로 끌고 가는가?'],['國之害也.','나라의 해로움이다.']]]]],
+['③ 개사',[
+['於·于·乎','처소·대상·시간·비교·피동을 나타내요. 乎는 서술어 뒤에만 와요.',[['霜葉紅於二月花.','서리 맞은 잎이 이월의 꽃보다 붉다.'],['才小者, 治於人.','재주가 작은 사람은 남에게 다스림을 받는다.']]],
+['以','도구·근거, 자격, 대상, 원인, 시간을 나타내요. 以~爲~는 ~을 ~로 여기다예요.',[['以羊易之.','양으로 그것을 바꾸다.']]],
+['自·由·從','동작의 출발점을 나타내요.',[['有朋自遠方來, 不亦樂乎?','벗이 먼 곳에서 오니 또한 즐겁지 않은가.']]]]],
+['④ 접속사',[
+['而','순접·역접·선후 등 서술어끼리 이어요.',[['任重而道遠.','임무는 무겁고 길은 멀다.']]],
+['與·且·則','與는 명사끼리 병렬, 且는 병렬·점층(게다가), 則은 가정·인과예요.',[['水至淸, 則無魚.','물이 지극히 맑으면 물고기가 없다.'],['重且大.','무겁고도 크다.']]]]],
+['⑤ 어조사',[
+['也·矣','也는 문말 판단·확인, 矣는 진술·판단·감탄이에요.',[['仁, 人心也.','인은 사람의 마음이다.'],['甚矣, 吾衰也!','심하구나, 내 쇠약함이여!']]],
+['耳·已·而已','한정이나 강조, ~일 뿐이에요.',[['夫子之道, 忠恕而已.','선생님의 도는 충과 서일 뿐이다.']]],
+['乎·與·哉','乎·與는 의문·반어, 哉는 감탄(때로 의문)이에요.',[['是誰之過與?','이것은 누구의 잘못인가?'],['大哉, 堯之爲君!','위대하구나, 요임금의 임금 됨이여!']]],
+['之','수식(~의), 주어와 서술어 사이, 목적어를 앞으로 보내는 도치 표지로 쓰여요.',[['何罪之有?','무슨 죄가 있겠는가?']]],
+['者·所','者는 ~하는 사람/것, 所는 ~하는 바예요.',[['智者不惑, 仁者不憂, 勇者不懼.','지혜로운 사람은 미혹되지 않고, 어진 사람은 근심하지 않으며, 용기 있는 사람은 두려워하지 않는다.']]],
+['夫·감탄사','夫는 문두 발어(무릇)나 문말 감탄으로 쓰여요. 감탄사(嗚呼·噫·嗟乎·諾)는 문장 밖에서 부름·놀람·응답을 나타내요.',[['噫! 天喪予!','아! 하늘이 나를 버렸구나!']]]]],
+['⑥ 문장 유형',[
+['평서문·의문문','평서문은 단순 진술이에요. 의문문은 의문사(誰·孰·何·安·奚·豈 등), 의문 어조사, 반어 세 갈래로 나눠요.',[['漢陽中, 誰最富?','한양 안에서 누가 가장 부자인가?'],['豈不難哉?','어찌 어렵지 않겠는가?']]],
+['명령문·감탄문','금지는 勿·無·莫, 요청은 請·願, 권유는 其를 써요. 감탄문은 嗚呼·噫나 문말 哉·乎로 표시해요.',[['非禮勿視.','예가 아니면 보지 말라.'],['愚哉! 汝也.','어리석구나, 너는!']]]]],
+['⑦ 생략과 수사법',[
+['성분 생략','주어 생략이 가장 많고 목적어·서술어도 생략돼요. 대부분 앞 문장에서 이미 나온 성분을 이어 받아요.',[['人皆有兄弟, 我獨亡.','사람들은 모두 형제가 있는데 나만 없다.']]],
+['대우와 연쇄','대우는 글자 수와 구조가 비슷한 구절을 맞세우는 법, 연쇄는 앞말을 뒤에서 다시 받아 잇는 법이에요.',[['學而不思則罔, 思而不學則殆.','배우기만 하고 생각하지 않으면 막막하고, 생각만 하고 배우지 않으면 위태롭다.'],['天時不如地利, 地利不如人和.','하늘의 때는 땅의 이로움만 못하고, 땅의 이로움은 사람의 화합만 못하다.']]],
+['비유·점층·비교','비유는 빗대기, 점층은 강도를 높여 가기, 비교는 견주기예요.',[['君子之交, 淡如水.','군자의 사귐은 물처럼 담담하다.'],['百聞不如一見.','백 번 듣는 것은 한 번 보는 것만 못하다.']]]]]];
+function viewNote(v){v.append(E('p','mut','교재의 문법 내용을 요약했고, 예문 풀이는 직접 쓴 것입니다. 예문의 뜻 버튼으로 해석을 확인하고, 분석 버튼으로 글자별 풀이를 열어 보세요.'));
+EX.forEach(([sec,items],n)=>{const d=E('details','card');if(n==0)d.open=true;const sm=E('summary','',sec);sm.style.cursor='pointer';sm.style.fontWeight='700';d.append(sm);
+items.forEach(([t,ds,ex])=>{const b=E('div','');b.style.margin='12px 0';b.append(E('b','',t),E('div','mut',ds));
+ex.forEach(([h,m])=>{const r=E('div','row');r.style.marginTop='6px';const q=E('span','q',h);q.style.fontSize='20px';const tr=E('div','mut',m);tr.style.display='none';const a=E('button','btn chip','뜻');a.onclick=()=>{tr.style.display=tr.style.display=='none'?'block':'none'};const c=E('button','btn chip','분석');c.onclick=()=>{setCur(h,m,-1);tab='read';render()};r.append(q,a,c);b.append(r,tr)});d.append(b)});v.append(d)})}
+function render(){nav();const v=$('#v');v.innerHTML='';({note:viewNote,read:viewRead,search:viewSearch,gram:viewGram,book:viewBook,quiz:viewQuiz})[tab](v)}
+render();
+
+})();
+</script>
+</body>
+</html>
