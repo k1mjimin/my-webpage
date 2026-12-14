@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>나만의 한자 서당</title>
-<meta name="claude:search" content="한문 문장을 끊어 읽고 글자별 음·훈과 해석을 보여 주는 학습 앱입니다. 한자 검색, 단어장 저장, 음 맞히기와 해석 고르기 퀴즈, 사자성어와 명심보감 예문, 품사·허사·문장 유형·수사법 문법 노트와 문법 퀴즈가 들어 있습니다. 한자 학습 카드 앱과 비슷합니다.">
+<meta name="claude:search" content="한문 문장을 끊어 읽고 글자별 음·뜻과 해석을 보여 주는 학습 앱입니다. 한자 검색, 단어장 저장, 음 맞히기와 해석 고르기 퀴즈, 사자성어와 명심보감 예문, 품사·허사·문장 유형·수사법 문법 노트와 문법 퀴즈가 들어 있습니다. 한자 학습 카드 앱과 비슷합니다.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap">
 <style>
@@ -41,7 +41,7 @@ textarea,input[type=text]{width:100%;border:1px solid var(--line);background:var
 <body>
 <main>
 <h1>나만의 한자 서당</h1>
-<p class="sub">끊어 읽기, 글자별 음·훈, 해석에 문법 노트와 퀴즈까지 한 곳에서.</p>
+<p class="sub">끊어 읽기, 글자별 음·뜻, 해석에 문법 노트와 퀴즈까지 한 곳에서.</p>
 <nav id="nav"></nav>
 <section id="v"></section>
 <p class="mut">내장 예문은 공개된 고전 원문이며 풀이는 이 앱이 직접 쓴 것입니다. 공부할 때는 <a href="https://db.itkc.or.kr" target="_blank" rel="noopener">한국고전종합DB</a>와 대조해 보세요.</p>
@@ -87,8 +87,9 @@ const X=`四|사|넉,넷|囗|5;五|오|다섯|二|4;六|륙|여섯|八|4;七|칠
 let UD={};try{UD=JSON.parse(localStorage.getItem('hjd')||'{}')}catch(e){}Object.assign(D,UD);
 const CJK=/[\u3400-\u9fff]/;
 let cur={chars:[],br:new Set(),interp:'',idx:-1},det=null,tab='read',qz=null,qm='eum';
-let book=[];try{book=JSON.parse(localStorage.getItem('hjs')||'[]')}catch(e){}
-const persist=()=>{try{localStorage.setItem('hjs',JSON.stringify(book))}catch(e){}};
+let book=[],SOK=true,flash='',lastDel=null;try{localStorage.setItem('hjt','1');localStorage.removeItem('hjt')}catch(e){SOK=false}
+try{book=JSON.parse(localStorage.getItem('hjs')||'[]');if(!Array.isArray(book))book=[]}catch(e){book=[]}
+const persist=()=>{try{localStorage.setItem('hjs',JSON.stringify(book))}catch(e){SOK=false}};
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e};
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
@@ -99,8 +100,8 @@ function setCur(t,interp,idx){const p=parse(t);cur={chars:p.chars,br:p.br,interp
 function nav(){const n=$('#nav');n.innerHTML='';[['read','해석'],['note','예문으로 배우기'],['search','한자 검색'],['gram','문법 노트'],['book','단어장 ('+book.length+')'],['quiz','퀴즈']].forEach(([k,l])=>{const b=E('button',tab==k?'on':'',l);b.onclick=()=>{tab=k;render()};n.append(b)})}
 const $=s=>document.querySelector(s);
 function detail(h){const w=E('div','card det');if(!h)return w;const d=D[h];w.append(E('h2','',h));
-if(!d){const p=E('p','mut','내장 사전에 없는 글자예요. 아래 링크에서 확인한 뒤, 음과 훈을 직접 적어 내 사전에 저장할 수 있어요.');const i1=E('input'),i2=E('input');i1.type=i2.type='text';i1.placeholder='음 (예: 지)';i2.placeholder='훈 (예: 뜻, 여러 개는 쉼표로)';i1.style.margin='4px 0';i2.style.margin='4px 0';const sv=E('button','btn pri','내 사전에 저장');sv.onclick=()=>{const a=i1.value.trim(),b=i2.value.trim();if(!a||!b){p.textContent='음과 훈을 모두 적어 주세요.';return}D[h]=[a,b,'미입력','?'];UD[h]=D[h];try{localStorage.setItem('hjd',JSON.stringify(UD))}catch(e){}render()};w.append(p,i1,i2,sv)}else{
-const ul=E('ul');d[1].split(',').forEach(m=>ul.append(E('li','',m+' '+d[0])));w.append(E('div','lbl','뜻(훈·음)'),ul);
+if(!d){const p=E('p','mut','내장 사전에 없는 글자예요. 아래 링크에서 확인한 뒤, 음과 뜻을 직접 적어 내 사전에 저장할 수 있어요.');const i1=E('input'),i2=E('input');i1.type=i2.type='text';i1.placeholder='음 (예: 지)';i2.placeholder='뜻 (예: 세울, 여러 개는 쉼표로)';i1.style.margin='4px 0';i2.style.margin='4px 0';const sv=E('button','btn pri','내 사전에 저장');sv.onclick=()=>{const a=i1.value.trim(),b=i2.value.trim();if(!a||!b){p.textContent='음과 뜻을 모두 적어 주세요.';return}D[h]=[a,b,'미입력','?'];UD[h]=D[h];try{localStorage.setItem('hjd',JSON.stringify(UD))}catch(e){}render()};w.append(p,i1,i2,sv)}else{
+const ul=E('ul');d[1].split(',').forEach(m=>ul.append(E('li','',m+' '+d[0])));w.append(E('div','lbl','뜻과 음'),ul);
 if(d[4])w.append(E('div','','다른 음: '+d[4]));w.append(E('div','','부수: '+d[2]+' · 획수: '+d[3]+'획'))}
 const a=E('a','','네이버 한자사전에서 보기');a.href='https://hanja.dict.naver.com/search?query='+encodeURIComponent(h);a.target='_blank';a.rel='noopener';w.append(E('div','lbl','외부 링크'),a);return w}
 function viewRead(v){
@@ -117,22 +118,30 @@ const o=E('div','card');if(cur.idx>=0)o.append(E('div','mut',S[cur.idx].k));
 o.append(E('div','lbl','① 끊어 읽기 (글자 사이를 누르면 끊김이 바뀌어요)'));
 const f=E('div','flow');cur.chars.forEach((h,i)=>{const b=E('button','ch');b.append(E('b','',h),E('span','',eum(h)),E('i','',D[h]?D[h][1].split(',')[0]:'미수록'));b.onclick=()=>{det=h;render()};f.append(b);
 if(i<cur.chars.length-1){const g=E('button','gap'+(cur.br.has(i)?' br':''));g.onclick=()=>{cur.br.has(i)?cur.br.delete(i):cur.br.add(i);render()};f.append(g)}});o.append(f);
-const rd=E('div','read');rd.append(E('span','mut','음 읽기: '));rd.append(E('em','',chunks(cur).map(a=>a.map(eum).join('')).join(' / ')));o.append(rd);const un=[...new Set(cur.chars.filter(h=>!D[h]))];if(un.length){const nb=E('div','mut','내장 사전에 없는 글자: '+un.join(' ')+' (글자를 눌러 음·훈을 직접 저장할 수 있어요)');nb.style.marginTop='6px';o.append(nb)}
-o.append(E('div','lbl','② 글자별 음·훈은 글자를 눌러 자세히 볼 수 있어요'));
+const rd=E('div','read');rd.append(E('span','mut','음 읽기: '));rd.append(E('em','',chunks(cur).map(a=>a.map(eum).join('')).join(' / ')));o.append(rd);const un=[...new Set(cur.chars.filter(h=>!D[h]))];if(un.length){const nb=E('div','mut','내장 사전에 없는 글자: '+un.join(' ')+' (글자를 눌러 음·뜻을 직접 저장할 수 있어요)');nb.style.marginTop='6px';o.append(nb)}
+o.append(E('div','lbl','② 글자별 음·뜻은 글자를 눌러 자세히 볼 수 있어요'));
 o.append(E('div','lbl','③ 해석'));
 if(cur.idx>=0){o.append(E('div','',cur.interp))}else{const t=E('textarea');t.rows=2;t.placeholder='내가 이해한 해석을 적어 보세요';t.value=cur.interp;t.oninput=()=>cur.interp=t.value;o.append(t)}
-const sv=E('button','btn pri','내 단어장에 저장');sv.style.marginTop='10px';sv.onclick=()=>{const tx=chunks(cur).map(a=>a.join('')).join('/');if(!book.some(b=>b.t==tx)){book.unshift({t:tx,i:cur.interp});persist()}tab='book';render()};o.append(sv);v.append(o);
+const sv=E('button','btn pri','내 단어장에 저장');sv.style.marginTop='10px';sv.onclick=()=>{const tx=chunks(cur).map(a=>a.join('')).join('/');const f=book.find(b=>b.t==tx);if(f){if(cur.interp)f.i=cur.interp;flash='이미 있는 문장이라 해석만 갱신했어요.'}else{book.unshift({t:tx,i:cur.interp});flash='단어장에 저장했어요.'}persist();tab='book';render()};o.append(sv);v.append(o);
 if(det)v.append(detail(det))}
-function viewSearch(v){const c=E('div','card');const i=E('input');i.type='text';i.placeholder='한자·음·훈으로 검색 (예: 知, 지, 알)';i.value=window._q||'';c.append(i);const out=E('div');c.append(out);v.append(c);
+function viewSearch(v){const c=E('div','card');const i=E('input');i.type='text';i.placeholder='한자·음·뜻으로 검색 (예: 知, 지, 알)';i.value=window._q||'';c.append(i);const out=E('div');c.append(out);v.append(c);
 const run=()=>{window._q=i.value.trim();out.innerHTML='';const q=window._q;if(!q)return;
 const m=Object.keys(D).filter(h=>h==q||D[h][0]==q||D[h][1].includes(q));
 if(!m.length){out.append(E('p','mut','내장 사전에 없어요.'));if(CJK.test(q)){out.append(detail(q[0]))}return}
 m.forEach(h=>{const d=D[h],r=E('div','res');r.append(E('b','',h));const t=E('div');t.append(E('div','',d[1].split(',').map(x=>x+' '+d[0]).join(' · ')),E('div','mut','부수 '+d[2]+' · '+d[3]+'획'+(d[4]?' · 다른 음 '+d[4]:'')));r.append(t);r.onclick=()=>{det=h;render()};out.append(r)})};
 i.oninput=run;run();if(det&&tab=='search')v.append(detail(det))}
-function viewBook(v){if(!book.length){v.append(E('div','card mut','저장한 문장이 아직 없어요. 해석 화면에서 저장해 보세요.'));return}
+function backup(v){const c=E('div','card');c.append(E('div','lbl','백업·복원 (다른 기기로 옮길 때도 써요)'));const m=E('div','mut','');
+const cp=E('button','btn','단어장 복사');cp.onclick=()=>{const j=JSON.stringify({book,UD});try{navigator.clipboard.writeText(j).then(()=>{m.textContent='복사했어요. 메모나 메신저에 붙여 두세요.'}).catch(()=>{m.textContent='복사하지 못했어요.'})}catch(e){m.textContent='복사하지 못했어요.'}};
+const ta=E('textarea');ta.rows=2;ta.placeholder='복사해 둔 내용을 여기에 붙여 넣으세요';ta.style.margin='8px 0';
+const rs=E('button','btn','붙여넣은 내용으로 복원');rs.onclick=()=>{try{const o=JSON.parse(ta.value);(Array.isArray(o.book)?o.book:[]).forEach(b=>{if(b&&typeof b.t=='string'&&!book.some(x=>x.t==b.t))book.push({t:b.t,i:String(b.i||'')})});Object.keys(o.UD||{}).forEach(k=>{const d=o.UD[k];if(!D[k]&&Array.isArray(d)&&d.length>=4){D[k]=d;UD[k]=d}});persist();try{localStorage.setItem('hjd',JSON.stringify(UD))}catch(e){}flash='복원했어요.';render()}catch(e){m.textContent='형식이 맞지 않아요. 복사한 내용을 그대로 붙여 넣어 주세요.'}};
+const r=E('div','row');r.append(cp);c.append(r,ta,rs,m);v.append(c)}
+function viewBook(v){if(lastDel){const L=lastDel;lastDel=null;const u=E('div','card row');u.append(E('span','','문장을 삭제했어요.'));const ub=E('button','btn pri','되돌리기');ub.onclick=()=>{book.splice(Math.min(L.n,book.length),0,L.b);persist();flash='되돌렸어요.';render()};u.append(ub);v.append(u)}
+if(flash){const f=E('div','card',flash);f.style.color='var(--ok)';v.append(f);flash=''}
+if(!SOK)v.append(E('div','card mut','이 브라우저에서는 저장이 막혀 있어서, 새로 고치거나 닫으면 단어장이 사라질 수 있어요. 아래 백업 기능으로 복사해 두세요.'));
+if(!book.length){v.append(E('div','card mut','저장한 문장이 아직 없어요. 해석 화면에서 저장해 보세요.'));backup(v);return}
 book.forEach((b,n)=>{const c=E('div','card');c.append(E('div','q',b.t.replace(/\//g,' / ')));c.append(E('div','mut',b.t.split('/').map(s=>[...s].map(eum).join('')).join(' / ')));
 const a=E('div','');a.style.display='none';a.textContent=b.i||'(해석을 적지 않았어요)';c.append(a);const r=E('div','row');r.style.marginTop='8px';
-const s=E('button','btn','해석 보기');s.onclick=()=>{a.style.display=a.style.display=='none'?'block':'none'};const d=E('button','btn','삭제');d.onclick=()=>{book.splice(n,1);persist();render()};const o=E('button','btn','다시 해석');o.onclick=()=>{setCur(b.t,b.i,-1);cur.idx=-1;tab='read';render()};r.append(s,o,d);c.append(r);v.append(c)})}
+const s=E('button','btn','해석 보기');s.onclick=()=>{a.style.display=a.style.display=='none'?'block':'none'};const d=E('button','btn','삭제');d.onclick=()=>{lastDel={b:book[n],n};book.splice(n,1);persist();render()};const o=E('button','btn','다시 해석');o.onclick=()=>{setCur(b.t,b.i,-1);cur.idx=-1;tab='read';render()};r.append(s,o,d);c.append(r);v.append(c)});backup(v)}
 function newQ(){if(qm=='gram'){const g=rnd(GQ);qz={g,ans:g.a,ops:shuf([g.a,...g.o]),done:false};return}const P=qs=='mine'?book.map(b=>({t:b.t,i:b.i})):S;if(qm=='eum'){const s=rnd(P.filter(x=>[...x.t].some(h=>D[h]))),cs=[...s.t.replace(/\//g,'')].filter(h=>D[h]),h=rnd(cs);const ans=D[h][0];const ops=shuf([...new Set([ans,...shuf([...new Set(Object.values(D).map(d=>d[0]))].filter(x=>x!=ans)).slice(0,3)])]);qz={s,h,ans,ops,done:false}}
 else{const s=rnd(P.filter(x=>x.i));const ops=shuf([s.i,...shuf([...new Set([...P,...S].map(x=>x.i).filter(i=>i&&i!=s.i))]).slice(0,3)]);qz={s,ans:s.i,ops,done:false}}}
 let score=[0,0],qs='rand';
